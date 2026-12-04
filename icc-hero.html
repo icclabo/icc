@@ -21,16 +21,17 @@ html,body{margin:0;background:#fff}
 #hero *{box-sizing:border-box;min-width:0}
 #hero .k{font-size:15px;color:var(--mut);font-weight:500;margin:0}
 #hero h1{font:200 clamp(32px,4.4vw,60px)/1.04 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;margin:12px 0 0;max-width:24ch}
-#hero h1 b{font-weight:600;color:var(--acc)}
+#hero h1 b{font-weight:600}
+#hero h1 .s{color:#e0703a}#hero h1 .u{color:#0f9d8a}#hero h1 .d{color:#2563eb}#hero h1 .a{color:#7c5cd6}
 #hero .net{position:relative;width:100%;aspect-ratio:1400/430;margin-top:clamp(-120px,-6vw,-20px)}
 #hero .net svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #hero .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:8px}
 #hero .z h3{margin:0;font:500 13px/1.3 Inter,sans-serif;color:var(--mut)}
-#hero .z h3 b{color:var(--acc);font-weight:600}
+#hero .z h3 b{color:var(--c);font-weight:600}
 #hero .z h2{margin:4px 0 6px;font:500 clamp(20px,1.9vw,26px)/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
 #hero .z p{margin:0;font-size:14px;color:var(--mut)}
 #hero .z p b{color:var(--ink);font-weight:600}
-#hero .z.on h2{color:var(--acc)}
+#hero .z.on h2{color:var(--c)}
 #hero .z h2{transition:color .5s}
 #hero .z{transition:opacity .6s}
 #hero .z.dim{opacity:.55}
@@ -47,12 +48,12 @@ html,body{margin:0;background:#fff}
 <body>
 <section id="hero" aria-label="ICC Lab research framework">
   <p class="k">ICC Lab · Intelligence, Computing &amp; Communication</p>
-  <h1>Networks that <b>sense</b>, <b>understand</b>, <b>decide</b> and <b>act</b>.</h1>
+  <h1>Networks that <b class="s">sense</b>, <b class="u">understand</b>, <b class="d">decide</b> and <b class="a">act</b>.</h1>
   <div class="net" aria-hidden="true"><svg viewBox="0 0 1400 430" preserveAspectRatio="xMidYMid meet"></svg></div>
   <div class="zones">
-    <div class="z" style="--c:#ff7a59"><h3><b>Sense</b> · Communication</h3><h2>Perceptive &amp; Secure Wireless</h2><p><b>Integrated sensing and communication</b>, Wi-Fi sensing, <b>physical-layer security</b>, energy-efficient RF front-ends</p></div>
-    <div class="z" style="--c:#a493ff"><h3><b>Understand</b> · Computing</h3><h2>Edge-to-Cloud Intelligence</h2><p><b>Large AI models at the edge</b>, <b>federated and split learning</b>, serverless offloading, semantic communication</p></div>
-    <div class="z" style="--c:#40c8ff"><h3><b>Decide and act</b> · Intelligence</h3><h2>Self-Optimizing Open Networks</h2><p><b>Deep RL for Open RAN slicing</b>, <b>agentic network control</b>, traffic steering, slice and VNF embedding</p></div>
+    <div class="z" style="--c:#e0703a"><h3><b>Sense</b> · Communication</h3><h2>Perceptive &amp; Secure Wireless</h2><p><b>Integrated sensing and communication</b>, Wi-Fi sensing, <b>physical-layer security</b>, energy-efficient RF front-ends</p></div>
+    <div class="z" style="--c:#0f9d8a"><h3><b>Understand</b> · Computing</h3><h2>Edge-to-Cloud Intelligence</h2><p><b>Large AI models at the edge</b>, <b>federated and split learning</b>, serverless offloading, semantic communication</p></div>
+    <div class="z" style="--c:#2563eb"><h3><b>Decide and act</b> · Intelligence</h3><h2>Self-Optimizing Open Networks</h2><p><b>Deep RL for Open RAN slicing</b>, <b>agentic network control</b>, traffic steering, slice and VNF embedding</p></div>
   </div>
   <div class="f"><span><b>Foundations</b></span><span>Learning and decision-making</span><span>Optimization and performance theory</span><span>Digital twins, testbeds and prototypes</span></div>
 </section>
@@ -63,6 +64,7 @@ html,body{margin:0;background:#fff}
   const zones = [...root.querySelectorAll('.z')];
   const NS = 'http://www.w3.org/2000/svg';
   const C = ['#9fb0c6', '#8d9fb8', '#7b8faa'], ACC = '#1d5fd1';
+  const HC = ['#e0703a', '#0f9d8a', '#2563eb', '#7c5cd6'], HL = ['Sense', 'Understand', 'Decide', 'Act'];
   let seed = 7;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const ZX = [[70, 470], [520, 900], [950, 1340]];
@@ -87,7 +89,7 @@ html,body{margin:0;background:#fff}
   for (let i = 0; i < 12; i++) { const s = S[(i * 7) % S.length]; const u = near(s, U)[i % 3]; const d = near(u, D)[i % 2]; routes.push([s, u, d]); }
   const hero = [S[3], U[4], D[2], D[8]];
   routes.forEach(r => h += `<polyline points="${r.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="#9fb0c6" stroke-opacity=".18" stroke-width="1.2"/>`);
-  h += `<polyline points="${hero.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="${ACC}" stroke-width="2.2"/>`;
+  for (let i = 0; i < 3; i++) h += `<line x1="${hero[i].x}" y1="${hero[i].y}" x2="${hero[i + 1].x}" y2="${hero[i + 1].y}" stroke="${HC[i]}" stroke-width="2.2"/>`;
   const back = `M${hero[3].x},${hero[3].y} C${hero[3].x},420 ${hero[0].x},420 ${hero[0].x},${hero[0].y}`;
   h += `<path class="back" d="${back}" stroke="#1d5fd1" stroke-opacity=".55" stroke-dasharray="3 7" stroke-width="1.4" fill="none"/>`;
   h += `<text x="${(hero[0].x + hero[3].x) / 2}" y="402" text-anchor="middle" fill="#5f6b7a" font-size="14" font-family="Inter, sans-serif">every action returns new data</text>`;
@@ -95,7 +97,7 @@ html,body{margin:0;background:#fff}
   const waveNodes = S.filter((_, i) => i % 6 === 0).slice(0, 8);
   waveNodes.forEach((n, i) => { for (let k = 0; k < 2; k++) h += `<circle class="wv" data-i="${i}" data-k="${k}" cx="${n.x}" cy="${n.y}" r="0" fill="none" stroke="#9fb0c6"/>`; });
   N.forEach((n, i) => h += `<circle class="nd" data-i="${i}" cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${C[n.z]}"/>`);
-  hero.forEach(p => h += `<circle cx="${p.x}" cy="${p.y}" r="10" fill="#fff" fill-opacity=".001" stroke="${ACC}" stroke-width="1.6"/>`);
+  hero.forEach((p, i) => h += `<circle cx="${p.x}" cy="${p.y}" r="12" fill="${HC[i]}" fill-opacity=".12" stroke="${HC[i]}" stroke-width="1.8"/><circle cx="${p.x}" cy="${p.y}" r="6" fill="${HC[i]}"/><text x="${p.x}" y="${p.y - 22}" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="${HC[i]}" style="paint-order:stroke;stroke:#fff;stroke-width:5px">${HL[i]}</text>`);
   routes.forEach((_, i) => h += `<circle class="pk" data-i="${i}" r="2.8" fill="${ACC}"/>`);
   h += `<circle class="hp" r="9" fill="${ACC}" fill-opacity=".18"/><circle class="hp2" r="5" fill="${ACC}"/>`;
   svg.innerHTML = h;
@@ -120,6 +122,7 @@ html,body{margin:0;background:#fff}
     if (tt < 5.5) { [x, y, z] = along(hero, tt / 5.5); z = Math.min(z, 2); if (z === 2) z = 2; }
     else { const p = bk.getPointAtLength((tt - 5.5) / 2.5 * BL); x = p.x; y = p.y; z = -1; }
     hp.setAttribute('cx', x); hp.setAttribute('cy', y); hp2.setAttribute('cx', x); hp2.setAttribute('cy', y);
+    const hc = z < 0 ? HC[3] : HC[z]; hp.setAttribute('fill', hc); hp2.setAttribute('fill', hc);
     bk.setAttribute('stroke-dashoffset', -t * 14);
     const zi = tt < 5.5 ? (z === 0 ? 0 : z === 1 ? 1 : 2) : -1;
     if (zi !== lastZ) { lastZ = zi; zones.forEach((e, i) => { e.classList.toggle('dim', zi >= 0 && i !== zi); e.classList.toggle('on', i === zi); }); }

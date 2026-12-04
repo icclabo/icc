@@ -29,7 +29,13 @@ ICC Lab builds **network distributed systems that sense, understand, decide and 
 - **Physical-layer security**, such as friendly jamming under channel uncertainty
 - **Energy-efficient RF front-ends**: GaN power amplifiers and high-efficiency rectifiers for wireless power
 
-*Recent work:* TinySense: Effective CSI Compression for Scalable and Accurate Wi-Fi Sensing (2026); Energy Efficiency for Massive MIMO Integrated Sensing and Communication Systems (2026); A Parasitic-Tolerated Design of Compact Inverse Class-F GaN HEMT Power Amplifier With Integrated Matching Network (2026).
+**Selected publications**
+
+- T. D. Gian, T. T. Dung, F. Restuccia, Q.-V. Pham, and V.-D. Nguyen, "TinySense: Effective CSI Compression for Scalable and Accurate Wi-Fi Sensing," in *Proc. IEEE International Conference on Pervasive Computing and Communications (PerCom)*, Pisa, Italy, Mar. 2026, pp.1-10. [arXiv](https://arxiv.org/abs/2601.15838){.text-primary .text-decoration-none .fw-bolder}
+- H. T. Nguyen, V.-D. Nguyen, *et al.*, "Energy Efficiency for Massive MIMO Integrated Sensing and Communication Systems," *IEEE Journal on Selected Areas in Communications,* vol. 44, pp. 165-180, 2026. [arXiv](https://arxiv.org/abs/2509.10290){.text-primary .text-decoration-none .fw-bolder}
+- N. T. Nguyen, V.-D. Nguyen, H. V. Nguyen, H. Q. Ngo, A. L. Swindlehurst and M. Juntti, "Performance Analysis and Power Allocation for Massive MIMO ISAC Systems," *IEEE Transactions on Signal Processing,* vol. 73, pp. 1691-1707, 2025. [IEEEXplore](https://ieeexplore.ieee.org/abstract/document/10938928/){.text-primary .text-decoration-none .fw-bolder}
+- B. M. Tuan, V.-D. Nguyen, *et al.*, "Deep Learning-Driven Friendly Jamming for Secure Multicarrier ISAC Under Channel Uncertainty," *IEEE Transactions on Communications*, vol. 74, pp. 6332-6348, 2026. [arXiv](https://arxiv.org/abs/2603.05062){.text-primary .text-decoration-none .fw-bolder}
+
 
 ### Understand: Edge-to-Cloud Intelligence
 
@@ -40,7 +46,13 @@ ICC Lab builds **network distributed systems that sense, understand, decide and 
 - **Serverless, deadline-aware offloading** and service placement
 - **Privacy-preserving inference**, for example with homomorphic encryption
 
-*Recent work:* Deadline-Aware Task Offloading with Concurrency in Serverless Edge Computing (2026); H-SFP: Hierarchical Federated Learning with Decoupled Split-Model Prototyping (2026); Joint Service Placement and Resource Optimization in Hierarchical Edge–Cloud Networks (2026).
+**Selected publications**
+
+- D. Tran, B. H. Nguyen, D. Nguyen, V.-D. Nguyen and K.-S. Wong, "H-SFP: Hierarchical Federated Learning with Decoupled Split-Model Prototyping" in *Proc.  19th European Conference on Computer Vision (ECCV),* Sept. 2026, Malmö, Sweden, pp.1-18. [ECCV](https://www.ecva.net/papers/eccv_2026/papers_ECCV/papers/12703.pdf){.text-primary .text-decoration-none .fw-bolder}
+- S. H. Wanasekara, V.-D. Nguyen, K.-S. Wong, M.-D. Nguyen, S. Chatzinotas and O. A. Dobre, "SC-GIR: Goal-Oriented Semantic Communication via Invariant Representation Learning for Image Transmission," *IEEE Transactions on Mobile Computing*, vol. 25, no. 2, pp. 1483-1498, Feb. 2026. [arXiv](https://arxiv.org/abs/2509.01119){.text-primary .text-decoration-none .fw-bolder}
+- C.-H. Nguyen *et al.*, "Encrypted Data Caching and Learning Framework for Robust Federated Learning-Based Mobile Edge Computing," *IEEE/ACM Transactions on Networking*, vol. 32, no. 3, pp. 2705-2720, June 2024. [IEEEXplore](https://ieeexplore.ieee.org/document/10438353/){.text-primary .text-decoration-none .fw-bolder}
+- D. Van Huynh, V.-D. Nguyen, S. R. Khosravirad, G. K. Karagiannidis and T. Q. Duong, "Distributed Communication and Computation Resource Management for Digital Twin-Aided Edge Computing With Short-Packet Communications," *IEEE Journal on Selected Areas in Communications,* vol. 41, no. 10, pp. 3008-3021, Oct. 2023. [IEEEXplore](https://ieeexplore.ieee.org/document/10234534/){.text-primary .text-decoration-none .fw-bolder}
+
 
 ### Decide and Act: Self-Optimizing Open Networks
 
@@ -51,13 +63,19 @@ ICC Lab builds **network distributed systems that sense, understand, decide and 
 - **Traffic steering** and user association
 - **Network slice and VNF embedding**, and Open RAN for intelligent transportation
 
-*Recent work:* Accelerating Resource Allocation in Open RAN Slicing via Deep Reinforcement Learning (2026); Oranits: Mission Assignment and Task Offloading in Open RAN-Based ITS Using Metaheuristic and Deep Reinforcement Learning (2026); Network Slicing With Flexible VNF Order: A Branch-and-Bound Approach (2026).
+**Selected publications**
+
+- V.-D. Nguyen *et al*., "Network-Aided Intelligent Traffic Steering in 6G O-RAN: A Multi-Layer Optimization Framework," in *IEEE Journal on Selected Areas in Communications,* vol. 42, no. 2, pp. 389-405, Feb. 2024. [arXiv](https://arxiv.org/abs/2302.02711){.text-primary .text-decoration-none .fw-bolder}
+- F. Kavehmadavani, V.-D. Nguyen, T. X. Vu and S. Chatzinotas, "Empowering Traffic Steering in 6G Open RAN With Deep Reinforcement Learning," *IEEE Transactions on Wireless Communications*, vol. 23, no. 10, pp. 12782-12798, Oct. 2024. [IEEEXplore](https://ieeexplore.ieee.org/document/10528242/){.text-primary .text-decoration-none .fw-bolder}
+- F. Kavehmadavani, T. X. Vu, V.-D. Nguyen and S. Chatzinotas, "Intelligent User Association and Scheduling in Open RAN: A Hierarchical Optimization Framework," *IEEE Transactions on Communications,* vol. 73, no. 11, pp. 11574-11589, Nov. 2025. [IEEEXplore](https://ieeexplore.ieee.org/document/11095741/){.text-primary .text-decoration-none .fw-bolder}
+- T.-V. Truong *et al.*, "Accelerating Resource Allocation in Open RAN Slicing via Deep Reinforcement Learning," *IEEE Transactions on Network and Service Management*, vol. 23, pp. 3055-3070, 2026 [IEEEXplore](https://ieeexplore.ieee.org/document/11397754/){.text-primary .text-decoration-none .fw-bolder}
+
 
 ## Where the Directions Meet
 
-- **Intelligence + Communication: learning-based physical-layer security.** Learning agents that protect and sense through the radio link, such as *Deep Learning-Driven Friendly Jamming for Secure Multicarrier ISAC Under Channel Uncertainty* (2026) and *Secure Multiuser Communications with Stacked Intelligent Metasurfaces using Quantum Reinforcement Learning* (2025).
-- **Intelligence + Computing: DRL task offloading.** Agents that decide where and when each task runs, such as *Multi-Timescale Latent-Action DRL for Joint Optimization in Edge-Cloud Networks* (2026) and *Adaptive Task Scheduling under Hard Deadlines in Edge Environments Using Deep Reinforcement Learning* (2025).
-- **Communication + Computing: semantic communication.** Sending meaning rather than bits, so edge AI gets what it needs, such as *SC-GIR: Goal-Oriented Semantic Communication via Invariant Representation Learning for Image Transmission* (2026) and *ChronoSC: Task-Oriented Semantic Communication via Temporal-to-Color Encoding* (2026).
+- **Intelligence + Communication: learning-based physical-layer security.** Learning agents that protect and sense through the radio link, such as friendly jamming for secure ISAC.
+- **Intelligence + Computing: DRL task offloading.** Agents that decide where and when each task runs across devices, edge and cloud.
+- **Communication + Computing: semantic communication.** Sending meaning rather than bits, so edge AI receives exactly what it needs.
 
 ## Foundations
 
