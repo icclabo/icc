@@ -145,21 +145,25 @@ gtag('config', 'G-K5TXS64QLN', { 'anonymize_ip': true});
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#research-funding" id="toc-research-funding" class="nav-link active" data-scroll-target="#research-funding">Research Funding</a>
+  <li><a href="#research-directions" id="toc-research-directions" class="nav-link active" data-scroll-target="#research-directions">Research Directions</a>
+  <ul class="collapse">
+  <li><a href="#sense-perceptive-and-secure-wireless" id="toc-sense-perceptive-and-secure-wireless" class="nav-link" data-scroll-target="#sense-perceptive-and-secure-wireless">Sense: Perceptive and Secure Wireless</a></li>
+  <li><a href="#understand-edge-to-cloud-intelligence" id="toc-understand-edge-to-cloud-intelligence" class="nav-link" data-scroll-target="#understand-edge-to-cloud-intelligence">Understand: Edge-to-Cloud Intelligence</a></li>
+  <li><a href="#decide-and-act-self-optimizing-open-networks" id="toc-decide-and-act-self-optimizing-open-networks" class="nav-link" data-scroll-target="#decide-and-act-self-optimizing-open-networks">Decide and Act: Self-Optimizing Open Networks</a></li>
+  </ul></li>
+  <li><a href="#where-the-directions-meet" id="toc-where-the-directions-meet" class="nav-link" data-scroll-target="#where-the-directions-meet">Where the Directions Meet</a></li>
+  <li><a href="#foundations" id="toc-foundations" class="nav-link" data-scroll-target="#foundations">Foundations</a></li>
+  <li><a href="#applications" id="toc-applications" class="nav-link" data-scroll-target="#applications">Applications</a></li>
+  <li><a href="#research-funding" id="toc-research-funding" class="nav-link" data-scroll-target="#research-funding">Research Funding</a>
   <ul class="collapse">
   <li><a href="#current-funding" id="toc-current-funding" class="nav-link" data-scroll-target="#current-funding">Current Funding</a></li>
   <li><a href="#completed-funding" id="toc-completed-funding" class="nav-link" data-scroll-target="#completed-funding">Completed Funding</a></li>
-  </ul></li>
-  <li><a href="#research-framework" id="toc-research-framework" class="nav-link" data-scroll-target="#research-framework">Research Framework</a>
-  <ul class="collapse">
-  <li><a href="#research-areas" id="toc-research-areas" class="nav-link" data-scroll-target="#research-areas">Research Areas</a></li>
-  <li><a href="#methodological-foundation" id="toc-methodological-foundation" class="nav-link" data-scroll-target="#methodological-foundation">Methodological Foundation</a></li>
   </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content page-columns page-full" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
@@ -170,6 +174,81 @@ gtag('config', 'G-K5TXS64QLN', { 'anonymize_ip': true});
     <li class="breadcrumb-item active" aria-current="page">Research</li>
   </ol>
 </nav>
+<section id="research-directions" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="research-directions">Research Directions</h2>
+<p>ICC Lab builds <strong>network distributed systems that sense, understand, decide and act</strong>. Our three directions, <strong>Intelligence</strong>, <strong>Computing</strong> and <strong>Communication</strong>, each own one step of that loop, and our strongest work sits where they overlap.</p>
+<div class="column-page">
+<iframe id="icc-venn-figure" src="icc-venn.html" title="Where intelligence, computing and communication meet" loading="lazy" style="display:block;width:100%;height:620px;border:0;">
+</iframe>
+<script>
+(() => {
+  const frame = document.getElementById('icc-venn-figure');
+  window.addEventListener('message', event => {
+    if (event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+    if (event.data?.type !== 'icc-figure-height') return;
+    const height = event.data.height;
+    if (typeof height !== 'number' || !Number.isFinite(height) || height < 100 || height > 10000) return;
+    const value = Math.ceil(height) + 'px';
+    if (frame.style.height !== value) frame.style.height = value;
+  });
+})();
+</script>
+</div>
+<section id="sense-perceptive-and-secure-wireless" class="level3">
+<h3 class="anchored" data-anchor-id="sense-perceptive-and-secure-wireless">Sense: Perceptive and Secure Wireless</h3>
+<p><em>Communication.</em> The radio link is no longer only a pipe for data. We design signals, antennas and circuits so that one transmission <strong>communicates</strong>, <strong>senses its surroundings</strong> and <strong>resists eavesdroppers</strong>, on hardware that wastes as little energy as possible.</p>
+<ul>
+<li><strong>Integrated sensing and communication (ISAC)</strong> for massive MIMO, RIS-assisted and non-terrestrial (UAV, HAP) systems</li>
+<li><strong>Wi-Fi sensing</strong> for people and environments, including pose estimation and CSI compression</li>
+<li><strong>Physical-layer security</strong>, such as friendly jamming under channel uncertainty</li>
+<li><strong>Energy-efficient RF front-ends</strong>: GaN power amplifiers and high-efficiency rectifiers for wireless power</li>
+</ul>
+<p><em>Recent work:</em> TinySense: Effective CSI Compression for Scalable and Accurate Wi-Fi Sensing (2026); Energy Efficiency for Massive MIMO Integrated Sensing and Communication Systems (2026); A Parasitic-Tolerated Design of Compact Inverse Class-F GaN HEMT Power Amplifier With Integrated Matching Network (2026).</p>
+</section>
+<section id="understand-edge-to-cloud-intelligence" class="level3">
+<h3 class="anchored" data-anchor-id="understand-edge-to-cloud-intelligence">Understand: Edge-to-Cloud Intelligence</h3>
+<p><em>Computing.</em> Data is most valuable close to where it is created. We decide <strong>where computation and learning should run</strong>, across devices, edge and cloud, so that AI services are <strong>fast, private and on time</strong>.</p>
+<ul>
+<li><strong>Large AI models at the edge</strong>: serving and splitting models across devices and servers</li>
+<li><strong>Federated and split learning</strong>, including hierarchical designs</li>
+<li><strong>Serverless, deadline-aware offloading</strong> and service placement</li>
+<li><strong>Privacy-preserving inference</strong>, for example with homomorphic encryption</li>
+</ul>
+<p><em>Recent work:</em> Deadline-Aware Task Offloading with Concurrency in Serverless Edge Computing (2026); H-SFP: Hierarchical Federated Learning with Decoupled Split-Model Prototyping (2026); Joint Service Placement and Resource Optimization in Hierarchical Edge–Cloud Networks (2026).</p>
+</section>
+<section id="decide-and-act-self-optimizing-open-networks" class="level3">
+<h3 class="anchored" data-anchor-id="decide-and-act-self-optimizing-open-networks">Decide and Act: Self-Optimizing Open Networks</h3>
+<p><em>Intelligence.</em> Open, programmable networks can reconfigure themselves in milliseconds, if they know what to do. We build <strong>learning agents</strong> and <strong>optimization methods</strong> that decide who gets which spectrum, slice and capacity, and then <strong>act</strong> on those decisions.</p>
+<ul>
+<li><strong>Deep reinforcement learning for Open RAN slicing</strong> and resource allocation</li>
+<li><strong>Agentic AI</strong> and large models for autonomous network control</li>
+<li><strong>Traffic steering</strong> and user association</li>
+<li><strong>Network slice and VNF embedding</strong>, and Open RAN for intelligent transportation</li>
+</ul>
+<p><em>Recent work:</em> Accelerating Resource Allocation in Open RAN Slicing via Deep Reinforcement Learning (2026); Oranits: Mission Assignment and Task Offloading in Open RAN-Based ITS Using Metaheuristic and Deep Reinforcement Learning (2026); Network Slicing With Flexible VNF Order: A Branch-and-Bound Approach (2026).</p>
+</section>
+</section>
+<section id="where-the-directions-meet" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-directions-meet">Where the Directions Meet</h2>
+<ul>
+<li><strong>Intelligence + Communication: learning-based physical-layer security.</strong> Learning agents that protect and sense through the radio link, such as <em>Deep Learning-Driven Friendly Jamming for Secure Multicarrier ISAC Under Channel Uncertainty</em> (2026) and <em>Secure Multiuser Communications with Stacked Intelligent Metasurfaces using Quantum Reinforcement Learning</em> (2025).</li>
+<li><strong>Intelligence + Computing: DRL task offloading.</strong> Agents that decide where and when each task runs, such as <em>Multi-Timescale Latent-Action DRL for Joint Optimization in Edge-Cloud Networks</em> (2026) and <em>Adaptive Task Scheduling under Hard Deadlines in Edge Environments Using Deep Reinforcement Learning</em> (2025).</li>
+<li><strong>Communication + Computing: semantic communication.</strong> Sending meaning rather than bits, so edge AI gets what it needs, such as <em>SC-GIR: Goal-Oriented Semantic Communication via Invariant Representation Learning for Image Transmission</em> (2026) and <em>ChronoSC: Task-Oriented Semantic Communication via Temporal-to-Color Encoding</em> (2026).</li>
+</ul>
+</section>
+<section id="foundations" class="level2">
+<h2 class="anchored" data-anchor-id="foundations">Foundations</h2>
+<p>All three directions share one methodological base.</p>
+<ul>
+<li><strong>Learning and decision-making:</strong> deep reinforcement learning (including multi-timescale and quantum variants), federated learning and metaheuristics.</li>
+<li><strong>Optimization and performance theory:</strong> convex and non-convex optimization, branch-and-bound, asymptotic analysis, game theory and auctions.</li>
+<li><strong>Digital twins, testbeds and prototypes:</strong> network digital twins, O-RAN simulators, Wi-Fi CSI experiments and RF circuit prototypes.</li>
+</ul>
+</section>
+<section id="applications" class="level2">
+<h2 class="anchored" data-anchor-id="applications">Applications</h2>
+<p><strong>Smart aquaculture and ocean systems</strong>, <strong>smart cities and intelligent transportation</strong>, agriculture, industrial IoT and healthcare sensing.</p>
+</section>
 <section id="research-funding" class="level2">
 <h2 class="anchored" data-anchor-id="research-funding">Research Funding</h2>
 <section id="current-funding" class="level3">
@@ -192,7 +271,7 @@ gtag('config', 'G-K5TXS64QLN', { 'anonymize_ip': true});
 <li>PI: <strong>Dinh Nguyen</strong></li>
 <li>01/2025 – 01/2026</li>
 </ul></li>
-<li><em>“Enhancing the Performance of 6G Open RAN Integrating Edge Computing and Network licing”</em>
+<li><em>“Enhancing the Performance of 6G Open RAN Integrating Edge Computing and Network Slicing”</em>
 <ul>
 <li>National Foundation for Science and Technology (NAFOSTED), Vietnam</li>
 <li>PI: <strong>Dinh Nguyen</strong> (not sign the contract)</li>
@@ -205,38 +284,6 @@ gtag('config', 'G-K5TXS64QLN', { 'anonymize_ip': true});
 <li>2023 – 2025</li>
 </ul></li>
 </ul>
-</section>
-</section>
-<section id="research-framework" class="level2">
-<h2 class="anchored" data-anchor-id="research-framework">Research Framework</h2>
-<iframe id="icc-research-figure" src="icc-animated.html" title="Interactive ICC Lab research framework" loading="lazy" style="display:block;width:100%;height:700px;border:0;">
-</iframe>
-<script>
-(() => {
-  const frame = document.getElementById('icc-research-figure');
-  window.addEventListener('message', event => {
-    if (event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
-    if (event.data?.type !== 'icc-figure-height') return;
-    const height = event.data.height;
-    if (typeof height !== 'number' || !Number.isFinite(height) || height < 100 || height > 10000) return;
-    const value = Math.ceil(height) + 'px';
-    if (frame.style.height !== value) frame.style.height = value;
-  });
-})();
-</script>
-<iframe src="wordcloud-animated.html" title="ICC Lab research keywords, animated one at a time" loading="lazy" style="display:block;width:100%;aspect-ratio:1671 / 1185;border:0;">
-</iframe>
-<section id="research-areas" class="level3">
-<h3 class="anchored" data-anchor-id="research-areas">Research Areas</h3>
-<p>The substantive focus of our research is on the development of intelligent and connected aquaculture systems through the integration of advanced communication technologies, sensing, and data-driven decision-making. The four pillars of this work are 5G/6G communication, Internet of Things (IoT), sensing technologies, and aquaculture applications.</p>
-<p>In studying 5G/6G, the research investigates how next-generation wireless networks can support reliable, low-latency, and large-scale connectivity for remote and offshore aquaculture environments. This includes challenges related to coverage, energy efficiency, and hybrid underwater–terrestrial communication systems. In studying IoT, the focus is on the deployment and coordination of distributed sensor and actuator networks that enable real-time monitoring and control of aquaculture operations. This involves issues such as sensor placement, data transmission reliability, and system scalability.</p>
-<p>In studying sensing, the research examines the acquisition and interpretation of environmental and biological data, including water quality parameters, fish behavior, and system conditions. Particular attention is given to the constraints of underwater sensing, such as signal attenuation, noise, and long-term sensor reliability. In studying aquaculture functionality, the research explores how these technologies contribute to improved productivity, sustainability, and automation, including applications such as feeding optimization, disease detection, and environmental management. Overall, these pillars collectively address how intelligent systems can enhance both operational efficiency and ecological responsibility in aquaculture.</p>
-</section>
-<section id="methodological-foundation" class="level3">
-<h3 class="anchored" data-anchor-id="methodological-foundation">Methodological Foundation</h3>
-<p>Supporting these pillars is a comprehensive methodological foundation that integrates mathematical modelling, artificial intelligence and optimization, and software-based implementation. The mathematical modelling aspects focus on the development of analytical and simulation models to describe system behavior, including network performance, energy consumption, and environmental dynamics. These models often involve differential equations, probabilistic analysis, and system-level abstractions that enable prediction and performance evaluation under varying conditions.</p>
-<p>The artificial intelligence and optimization aspects focus on extracting insights from data and enabling intelligent decision-making. Machine learning techniques are applied to tasks such as time-series prediction, anomaly detection, and behavioral analysis, while optimization methods are used to improve resource allocation, feeding strategies, and network efficiency. These approaches aim to balance multiple objectives, such as maximizing productivity while minimizing cost and environmental impact.</p>
-<p>The software and computational aspects emphasize the implementation, simulation, and validation of proposed systems using modern tools and platforms. This includes the use of programming environments such as Python, simulation tools like MATLAB and NS-3, and machine learning frameworks such as TensorFlow and PyTorch. Together, these methodologies provide a cohesive framework for designing, analyzing, and deploying intelligent aquaculture systems.</p>
 
 
 </section>

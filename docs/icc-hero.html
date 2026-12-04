@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICC research constellation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, calm: shown to peers, students and funders
+   IDEA the lab's network itself: sensing nodes, edge clusters and controllers, with data flowing through them
+   PICTURE a full-width constellation; packets travel sense -> understand -> decide, and return
+   COLOR white ground, slate network, one blue accent for the key path and key words
+   TYPE Inter Tight extra-light display, Inter text
+   LAYOUT laptop: title top left, network full width, three columns, foundations rule; phone: title, network, stacked columns */
+html,body{margin:0;background:#fff}
+#hero{--bg:#fff;--ink:#14213d;--mut:#5f6b7a;--rule:#e3e7ee;--acc:#1d5fd1;
+  position:relative;overflow:hidden;color:var(--ink);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;
+  background:#fff;
+  padding:clamp(24px,4.5vw,56px) clamp(16px,4.5vw,64px) clamp(20px,3vw,32px)}
+#hero *{box-sizing:border-box;min-width:0}
+#hero .k{font-size:15px;color:var(--mut);font-weight:500;margin:0}
+#hero h1{font:200 clamp(32px,4.4vw,60px)/1.04 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;margin:12px 0 0;max-width:24ch}
+#hero h1 b{font-weight:600;color:var(--acc)}
+#hero .net{position:relative;width:100%;aspect-ratio:1400/430;margin-top:clamp(-120px,-6vw,-20px)}
+#hero .net svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#hero .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:8px}
+#hero .z h3{margin:0;font:500 13px/1.3 Inter,sans-serif;color:var(--mut)}
+#hero .z h3 b{color:var(--acc);font-weight:600}
+#hero .z h2{margin:4px 0 6px;font:500 clamp(20px,1.9vw,26px)/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
+#hero .z p{margin:0;font-size:14px;color:var(--mut)}
+#hero .z p b{color:var(--ink);font-weight:600}
+#hero .z.on h2{color:var(--acc)}
+#hero .z h2{transition:color .5s}
+#hero .z{transition:opacity .6s}
+#hero .z.dim{opacity:.55}
+#hero .f{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:clamp(20px,3vw,34px);padding-top:14px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mut)}
+#hero .f b{color:var(--ink);font-weight:500}
+@media (max-width:700px){
+  #hero .net{margin-top:8px}
+  #hero .z.dim{opacity:1}
+  #hero .zones{grid-template-columns:1fr;gap:18px}
+  #hero .f{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+<section id="hero" aria-label="ICC Lab research framework">
+  <p class="k">ICC Lab · Intelligence, Computing &amp; Communication</p>
+  <h1>Networks that <b>sense</b>, <b>understand</b>, <b>decide</b> and <b>act</b>.</h1>
+  <div class="net" aria-hidden="true"><svg viewBox="0 0 1400 430" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="zones">
+    <div class="z" style="--c:#ff7a59"><h3><b>Sense</b> · Communication</h3><h2>Perceptive &amp; Secure Wireless</h2><p><b>Integrated sensing and communication</b>, Wi-Fi sensing, <b>physical-layer security</b>, energy-efficient RF front-ends</p></div>
+    <div class="z" style="--c:#a493ff"><h3><b>Understand</b> · Computing</h3><h2>Edge-to-Cloud Intelligence</h2><p><b>Large AI models at the edge</b>, <b>federated and split learning</b>, serverless offloading, semantic communication</p></div>
+    <div class="z" style="--c:#40c8ff"><h3><b>Decide and act</b> · Intelligence</h3><h2>Self-Optimizing Open Networks</h2><p><b>Deep RL for Open RAN slicing</b>, <b>agentic network control</b>, traffic steering, slice and VNF embedding</p></div>
+  </div>
+  <div class="f"><span><b>Foundations</b></span><span>Learning and decision-making</span><span>Optimization and performance theory</span><span>Digital twins, testbeds and prototypes</span></div>
+</section>
+<script>
+{
+  const root = document.getElementById('hero');
+  const svg = root.querySelector('svg');
+  const zones = [...root.querySelectorAll('.z')];
+  const NS = 'http://www.w3.org/2000/svg';
+  const C = ['#9fb0c6', '#8d9fb8', '#7b8faa'], ACC = '#1d5fd1';
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const ZX = [[70, 470], [520, 900], [950, 1340]];
+  const N = [];
+  for (let z = 0; z < 3; z++) {
+    const n = [46, 22, 12][z];
+    for (let i = 0; i < n; i++) N.push({ x: ZX[z][0] + rnd() * (ZX[z][1] - ZX[z][0]), y: 120 + rnd() * 215, z, r: [2.2, 4, 6.5][z] + rnd() * 1.5 });
+  }
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const byZ = z => N.filter(n => n.z === z);
+  const near = (a, list) => list.slice().sort((p, q) => dist(a, p) - dist(a, q));
+
+  let h = `<defs><filter id="gl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+    <linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset=".5" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[2]}"/></linearGradient></defs>`;
+  N.forEach(a => {
+    near(a, byZ(a.z).filter(b => b !== a)).slice(0, 2).forEach(b => h += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#9fb0c6" stroke-opacity=".45"/>`);
+    if (a.z < 2 && a.x > ZX[a.z][1] - 130) { const b = near(a, byZ(a.z + 1))[0]; h += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#9fb0c6" stroke-opacity=".35"/>`; }
+  });
+  // routes: sensing node -> edge node -> controller
+  const S = byZ(0), U = byZ(1), D = byZ(2);
+  const routes = [];
+  for (let i = 0; i < 12; i++) { const s = S[(i * 7) % S.length]; const u = near(s, U)[i % 3]; const d = near(u, D)[i % 2]; routes.push([s, u, d]); }
+  const hero = [S[3], U[4], D[2], D[8]];
+  routes.forEach(r => h += `<polyline points="${r.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="#9fb0c6" stroke-opacity=".18" stroke-width="1.2"/>`);
+  h += `<polyline points="${hero.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="${ACC}" stroke-width="2.2"/>`;
+  const back = `M${hero[3].x},${hero[3].y} C${hero[3].x},420 ${hero[0].x},420 ${hero[0].x},${hero[0].y}`;
+  h += `<path class="back" d="${back}" stroke="#1d5fd1" stroke-opacity=".55" stroke-dasharray="3 7" stroke-width="1.4" fill="none"/>`;
+  h += `<text x="${(hero[0].x + hero[3].x) / 2}" y="402" text-anchor="middle" fill="#5f6b7a" font-size="14" font-family="Inter, sans-serif">every action returns new data</text>`;
+  // radio waves (animated)
+  const waveNodes = S.filter((_, i) => i % 6 === 0).slice(0, 8);
+  waveNodes.forEach((n, i) => { for (let k = 0; k < 2; k++) h += `<circle class="wv" data-i="${i}" data-k="${k}" cx="${n.x}" cy="${n.y}" r="0" fill="none" stroke="#9fb0c6"/>`; });
+  N.forEach((n, i) => h += `<circle class="nd" data-i="${i}" cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${C[n.z]}"/>`);
+  hero.forEach(p => h += `<circle cx="${p.x}" cy="${p.y}" r="10" fill="#fff" fill-opacity=".001" stroke="${ACC}" stroke-width="1.6"/>`);
+  routes.forEach((_, i) => h += `<circle class="pk" data-i="${i}" r="2.8" fill="${ACC}"/>`);
+  h += `<circle class="hp" r="9" fill="${ACC}" fill-opacity=".18"/><circle class="hp2" r="5" fill="${ACC}"/>`;
+  svg.innerHTML = h;
+
+  const pk = [...svg.querySelectorAll('.pk')], wv = [...svg.querySelectorAll('.wv')], nd = [...svg.querySelectorAll('.nd')];
+  const hp = svg.querySelector('.hp'), hp2 = svg.querySelector('.hp2'), bk = svg.querySelector('.back');
+  const along = (pts, u) => {
+    const seg = []; let L = 0;
+    for (let i = 1; i < pts.length; i++) { const l = dist(pts[i - 1], pts[i]); seg.push(l); L += l; }
+    let d = u * L;
+    for (let i = 0; i < seg.length; i++) { if (d <= seg[i]) { const f = d / seg[i]; return [pts[i].x + (pts[i + 1].x - pts[i].x) * f, pts[i].y + (pts[i + 1].y - pts[i].y) * f, i]; } d -= seg[i]; }
+    const e = pts[pts.length - 1]; return [e.x, e.y, seg.length - 1];
+  };
+  const BL = bk.getTotalLength();
+  const T = 8; // seconds per hero cycle: 5.5s forward, 2.5s back
+  let lastZ = -2;
+  const render = t => {
+    pk.forEach((c, i) => { const per = 3.2 + (i % 4) * .4; const u = ((t / per + i * .137) % 1); const [x, y] = along(routes[i], u); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('opacity', Math.sin(u * Math.PI) * .6); });
+    wv.forEach(c => { const i = +c.dataset.i, k = +c.dataset.k; const u = ((t / 2.4 + i * .31 + k * .5) % 1); c.setAttribute('r', 6 + u * 34); c.setAttribute('stroke-opacity', (1 - u) * .6); });
+    nd.forEach((c, i) => c.setAttribute('opacity', .85 + .15 * Math.sin(t * 1.7 + i * 1.3)));
+    const tt = t % T; let x, y, z;
+    if (tt < 5.5) { [x, y, z] = along(hero, tt / 5.5); z = Math.min(z, 2); if (z === 2) z = 2; }
+    else { const p = bk.getPointAtLength((tt - 5.5) / 2.5 * BL); x = p.x; y = p.y; z = -1; }
+    hp.setAttribute('cx', x); hp.setAttribute('cy', y); hp2.setAttribute('cx', x); hp2.setAttribute('cy', y);
+    bk.setAttribute('stroke-dashoffset', -t * 14);
+    const zi = tt < 5.5 ? (z === 0 ? 0 : z === 1 ? 1 : 2) : -1;
+    if (zi !== lastZ) { lastZ = zi; zones.forEach((e, i) => { e.classList.toggle('dim', zi >= 0 && i !== zi); e.classList.toggle('on', i === zi); }); }
+  };
+  window.heroAt = render; window.heroT = T;
+
+  if (window.self !== window.top) {
+    const send = () => parent.postMessage({ type: 'icc-figure-height', height: root.offsetHeight }, '*');
+    const ro = new ResizeObserver(send); ro.observe(document.body);
+  }
+  const still = new URLSearchParams(location.search).has('static') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) render(1.2);
+  else { const t0 = performance.now(); const tick = now => { render((now - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+}
+</script>
+</body>
+</html>

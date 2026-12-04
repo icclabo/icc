@@ -1,18 +1,26 @@
 ---
 pagetitle: "ICC Lab"
-title: "Intelligence, Computing & Communication Lab"
-# page-layout: full
 toc: false
 ---
 
-::: {.lead}
-We are a research group led by [Dr. Dinh Nguyen](https://www.tcd.ie/scss/people/academic-staff/nguyenva/){.text-primary .text-decoration-none .fw-bolder} at the [School of Computer Science and Statistics, Trinity College Dublin, Ireland](https://www.tcd.ie/scss/){.text-primary .text-decoration-none .fw-bolder}. Our research focuses on [networks, distributed systems, wireless communications, and intelligent computing]{.fw-bolder}, with an emphasis on designing scalable, reliable, and secure communication infrastructures for next-generation digital systems.
+```{=html}
+<style>
+#quarto-content main.content{margin-top:0;padding-top:0}
+#quarto-content main.content > header#title-block-header{display:none}
+#quarto-content main.content > .column-screen:first-of-type{margin-top:0}
+</style>
+```
 
-We develop novel methodologies in areas such as [resource allocation, network optimization, distributed learning, and system intelligence]{.fw-bolder}, aiming to improve performance, efficiency, and robustness in complex and dynamic environments. Our work bridges theoretical foundations and practical implementations, with applications spanning modern communication networks and emerging computing paradigms.
-
-In addition to core research in communication and computing systems, we actively pursue interdisciplinary collaborations across domains, including [smart cities, smart aquaculture, agriculture, and smart ocean systems]{.fw-bolder}. In these areas, we leverage [data-driven, AI-enabled, and distributed solutions]{.fw-bolder} to address real-world challenges such as sustainability, environmental monitoring, resource management, and intelligent infrastructure development.
+::: {.column-screen}
+{{< include icc-embed.html >}}
 :::
 
-{{< include icc-embed.html >}}
+::: {.lead .mt-4}
+We are a research group led by [Dr. Dinh Nguyen](https://www.tcd.ie/scss/people/academic-staff/nguyenva/){.text-primary .text-decoration-none .fw-bolder} at the [School of Computer Science and Statistics, Trinity College Dublin, Ireland](https://www.tcd.ie/scss/){.text-primary .text-decoration-none .fw-bolder}.
 
-{{< include wordcloud-embed.html >}}
+We build **network distributed systems that sense, understand, decide and act**. Radio links that also **sense** their surroundings, edge-to-cloud computing that **understands** data close to where it is created, and open networks that **decide** and **act** on their own.
+:::
+
+Our work rests on **learning and decision-making**, **optimization theory** and **digital twins and testbeds**, and it is applied in smart aquaculture and ocean systems, smart cities and transportation, agriculture, industrial IoT and healthcare sensing.
+
+[Our research](research.qmd){.btn .btn-outline-primary .me-2 .mb-2} [Publications](publications.qmd){.btn .btn-outline-primary .me-2 .mb-2} [Join us](opportunities.qmd){.btn .btn-outline-primary .mb-2}

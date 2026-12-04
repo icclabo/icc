@@ -4,6 +4,8 @@ project:
   resources:
     - icc-animated.html
     - wordcloud-animated.html
+    - icc-hero.html
+    - icc-venn.html
 
 execute:
     freeze: auto
