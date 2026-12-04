@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICC research overlaps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the Research page figure
+   IDEA the lab's name as three overlapping fields, with the strongest work in the overlaps
+   PICTURE a three-set Venn drawn as flat printed inks that multiply where they cross
+   COLOR white ground, slate outlines, one blue accent; overlaps darken by stacking a light tint
+   TYPE Inter Tight for display, Inter for text
+   LAYOUT laptop: text column left, Venn right; phone: text, then Venn with set names only, then the overlap list */
+html,body{margin:0;}
+#venn{color:#111;font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;background:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(16px,3vw,32px) clamp(16px,2vw,24px)}
+#venn *{box-sizing:border-box;min-width:0}
+@media (min-width:721px){#venn{max-width:80%;margin:0 auto}}
+#venn h2 b{font-weight:600;color:#1d5fd1}
+#venn h2{font:300 clamp(22px,2.4vw,32px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+#venn .lede{margin:0 0 20px;color:#444;font-size:16px}
+#venn .lg{display:grid;gap:12px}
+#venn .lg>div{display:grid;grid-template-columns:14px 1fr;gap:12px;cursor:default}
+#venn .lg i{width:12px;height:12px;border-radius:50%;margin-top:5px;border:2px solid currentColor;}
+#venn .lg b{display:block;font-size:15px}
+#venn .lg span{font-size:14px;color:#5f6b7a}
+#venn .lg span em{font-style:normal;color:#14213d;font-weight:600}
+#venn .lg b em{font-style:normal;color:#1d5fd1}
+#venn .ov{margin:20px 0 0;padding:14px 0 0;border-top:1px solid #e4e4e4;display:none}
+#venn .ov p{margin:0 0 6px;font-size:14px;color:#444}
+#venn .ov b{color:#111}
+#venn .fig{position:relative;aspect-ratio:760/700}
+#venn .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#venn .set{transition:fill-opacity .4s}
+#venn svg .rl{font-size:19px;font-weight:600;fill:#14213d}
+#venn svg .sl{font-size:18px;font-weight:400;fill:#5f6b7a}
+@media (max-width:720px){
+  #venn{grid-template-columns:1fr}
+  #venn svg .rl,#venn svg .sl{display:none}
+  #venn .ov{display:block}
+}
+@media (prefers-reduced-motion:reduce){#venn .set{transition:none}}
+</style>
+</head>
+<body>
+<section id="venn" aria-label="Where intelligence, computing and communication meet">
+  <div>
+    <h2>Where <b>intelligence</b>, <b>computing</b> and <b>communication</b> meet</h2>
+    <p class="lede">Our strongest work sits in the overlaps. At the center: network distributed systems that sense, understand, decide and act.</p>
+    <div class="lg">
+      <div data-s="1"><i style="color:#e0703a;background:#e0703a22"></i><div><b>Communication · <em>Sense</em></b><span><em>Perceptive and secure wireless:</em> ISAC, Wi-Fi sensing, physical-layer security, RF front-ends</span></div></div>
+      <div data-s="2"><i style="color:#0f9d8a;background:#0f9d8a22"></i><div><b>Computing · <em>Understand</em></b><span><em>Edge-to-cloud intelligence:</em> edge AI models, federated and split learning, serverless offloading</span></div></div>
+      <div data-s="0"><i style="color:#2563eb;background:#2563eb22"></i><div><b>Intelligence · <em>Decide and act</em></b><span><em>Self-optimizing open networks:</em> deep RL for Open RAN slicing, agentic control, traffic steering</span></div></div>
+    </div>
+    <div class="ov">
+      <p><b>Intelligence + communication:</b> learning-based physical-layer security and ISAC</p>
+      <p><b>Intelligence + computing:</b> DRL task offloading and Open RAN for transportation</p>
+      <p><b>Communication + computing:</b> semantic communication and wireless federated learning</p>
+    </div>
+  </div>
+  <div class="fig"><svg viewBox="0 0 760 700" role="img" aria-label="Three overlapping circles: intelligence, communication and computing"></svg></div>
+</section>
+<script>
+{
+  const root = document.getElementById('venn');
+  const svg = root.querySelector('svg');
+  const cx = 380, cy = 372, r = 222, o = 132;
+  const P = [[cx, cy - o], [cx - o * .87, cy + o * .5], [cx + o * .87, cy + o * .5]];
+  const C = ['#2563eb', '#e0703a', '#0f9d8a'], N = ['Intelligence', 'Communication', 'Computing'];
+  const T = (x, y, lines, cls) => lines.map((l, j) => `<text class="${cls}" x="${x}" y="${y + j * 22}" text-anchor="middle">${l}</text>`).join('');
+  let h = '';
+  P.forEach((p, i) => h += `<circle class="set" data-s="${i}" cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${C[i]}" fill-opacity=".13" stroke="${C[i]}" stroke-opacity=".45" stroke-width="1.5" style="mix-blend-mode:multiply"/>`);
+  h += `<text x="${cx}" y="${cy - o - r - 14}" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="24" fill="#14213d">Intelligence</text>`;
+  h += `<text x="${P[1][0] - 70}" y="${P[1][1] + r + 30}" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="24" fill="#14213d">Communication</text>`;
+  h += `<text x="${P[2][0] + 70}" y="${P[2][1] + r + 30}" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="24" fill="#14213d">Computing</text>`;
+  h += T(cx, cy - o - r * .52, ['Open RAN slicing', 'traffic steering'], 'sl');
+  h += T(P[1][0] - r * .42, P[1][1] + r * .2, ['ISAC, Wi-Fi sensing', 'RF front-ends'], 'sl');
+  h += T(P[2][0] + r * .42, P[2][1] + r * .2, ['edge AI models', 'serverless offloading'], 'sl');
+  h += T(cx - o * .98, cy - o * .28, ['learning-based', 'PHY security'], 'rl');
+  h += T(cx + o * .98, cy - o * .28, ['DRL task', 'offloading'], 'rl');
+  h += T(cx, cy + o * 1.08, ['semantic', 'communication'], 'rl');
+  h += `<circle cx="${cx}" cy="${cy + 2}" r="54" fill="#14213d"/><text x="${cx}" y="${cy + 13}" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="800" font-size="31" fill="#fff">ICC</text>`;
+  svg.innerHTML = h;
+  // hover a legend row or a circle: that field stays strong, others fade
+  const sets = [...svg.querySelectorAll('.set')];
+  const focus = s => sets.forEach((c, i) => c.setAttribute('fill-opacity', s === null ? .13 : i === s ? .26 : .05));
+  root.querySelectorAll('[data-s]').forEach(el => {
+    el.addEventListener('mouseenter', () => focus(+el.dataset.s));
+    el.addEventListener('mouseleave', () => focus(null));
+  });
+  if (window.self !== window.top) {
+    const send = () => parent.postMessage({ type: 'icc-figure-height', height: root.offsetHeight }, '*');
+    const ro = new ResizeObserver(send); ro.observe(document.body);
+  }
+}
+</script>
+</body>
+</html>
