@@ -34,6 +34,7 @@ Our research has been published in premier venues, including IEEE JSAC, ToN, TMC
 
 
 ### Wireless/WiFi Sensing
+   - P. H. Nguyen, T. D. Gian, and V.-D. Nguyen, "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission," in *Proc. IEEE International Conference on Computer Communications (INFOCOM)*, Honolulu, HI, USA, May 2027, pp.1-10.
    - T. D. Gian, T. T. Dung, F. Restuccia, Q.-V. Pham, and V.-D. Nguyen, "TinySense: Effective CSI Compression for Scalable and Accurate Wi-Fi Sensing," in *Proc. IEEE International Conference on Pervasive Computing and Communications (PerCom)*, Pisa, Italy, Mar. 2026, pp.1-10. [arXiv](https://arxiv.org/abs/2601.15838){.text-primary .text-decoration-none .fw-bolder}
    - T. D. Gian, Tien Dac Lai, Thien Van Luong, Kok-Seng Wong, and V.-D. Nguyen, "HPE-Li: WiFi-enabled Lightweight Dual Selective Kernel Convolution for Human Pose Estimation" in *Proc.  18th European Conference on Computer Vision (ECCV),* Sept. 2024, Milano, Italy, pp.1-18. [ECCV](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04496.pdf){.text-primary .text-decoration-none .fw-bolder}
    - T. D. Gian, D. T. Tran, Q.-V. Pham, L.-N. Tran and V.-D. Nguyen, "Multimodal Human Pose Estimation: A Wi-Fi-Driven Approach With Adaptive Kernel Selection," *IEEE Transactions on Artificial Intelligence*, vol. 7, no. 5, pp. 2941-2955, May 2026. [IEEEXplore](https://ieeexplore.ieee.org/abstract/document/11242148/){.text-primary .text-decoration-none .fw-bolder}

@@ -1,0 +1,23 @@
+---
+title: "Paper accepted at IEEE INFOCOM 2027"
+description: "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission"
+author: "Dinh Nguyen"
+date: "2026-12-09"
+draft: false
+categories:
+  - publication
+format:
+  html:
+    page-layout: full
+    toc: false
+comments:
+  utterances: 
+    repo: https://github.com/icclabo/icc
+    label: infocom2027
+---
+
+Our paper, entitled ''SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission'', has been accepted for publication at IEEE INFOCOM 2027, which will be held in Honolulu, HI, USA, in May 2027.
+
+Congratulations to Phuc Hong Nguyen and Toan Gian!
+
+P. H. Nguyen, T. D. Gian, and V.-D. Nguyen, "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission," in *Proc. IEEE International Conference on Computer Communications (INFOCOM)*, Honolulu, HI, USA, May 2027, pp.1-10.

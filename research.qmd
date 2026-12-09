@@ -31,6 +31,7 @@ ICC Lab builds **network distributed systems that sense, understand, decide and 
 
 **Selected publications**
 
+- P. H. Nguyen, T. D. Gian, and V.-D. Nguyen, "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission," in *Proc. IEEE International Conference on Computer Communications (INFOCOM)*, Honolulu, HI, USA, May 2027, pp.1-10.
 - H. T. Nguyen, V.-D. Nguyen, *et al.*, "Energy Efficiency for Massive MIMO Integrated Sensing and Communication Systems," *IEEE Journal on Selected Areas in Communications,* vol. 44, pp. 165-180, 2026. [arXiv](https://arxiv.org/abs/2509.10290){.text-primary .text-decoration-none .fw-bolder}
 - P. Zivuku, V.-D. Nguyen, N. T. Nguyen, K. Ntontin, S. Chatzinotas and B. Ottersten, "Resource Allocation for RIS-Enhanced OFDM-MIMO ISAC Systems," *IEEE Transactions on Communications*, vol. 74, pp. 1777-1792, 2026. [IEEEXplore](https://ieeexplore.ieee.org/document/11268332/){.text-primary .text-decoration-none .fw-bolder}
 - B. M. Tuan, V.-D. Nguyen, *et al.*, "Deep Learning-Driven Friendly Jamming for Secure Multicarrier ISAC Under Channel Uncertainty," *IEEE Transactions on Communications*, vol. 74, pp. 6332-6348, 2026. [arXiv](https://arxiv.org/abs/2603.05062){.text-primary .text-decoration-none .fw-bolder}
