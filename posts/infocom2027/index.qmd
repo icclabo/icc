@@ -20,4 +20,4 @@ Our paper, entitled ''SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estima
 
 Congratulations to Phuc Hong Nguyen and Toan Gian!
 
-P. H. Nguyen, T. D. Gian, and V.-D. Nguyen, "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission," in *Proc. IEEE International Conference on Computer Communications (INFOCOM)*, Honolulu, HI, USA, May 2027, pp.1-10.
+P. H. Nguyen, T. D. Gian, and V.-D. Nguyen, "SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission," in *Proc. IEEE International Conference on Computer Communications (INFOCOM)*, Honolulu, HI, USA, May 2027, pp.1-10. [Project Page](https://phucngvinuni.github.io/SemPose-Fi/){.text-primary .text-decoration-none .fw-bolder}
