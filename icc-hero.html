@@ -109,6 +109,7 @@ html,body{margin:0;background:#fff}
     // Act: gear
     `<path d="${gear}"/><circle cx="12" cy="12" r="3"/>`
   ];
+  const appNodes = [];
   // application and sensor icons on the sensing side: ocean, health, camera, people, transport, city, agriculture, industry
   const APP = [
     ['Ocean', '<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>'],
@@ -123,7 +124,7 @@ html,body{margin:0;background:#fff}
   {
     const segD = (q, a, b) => { const vx = b.x - a.x, vy = b.y - a.y, u = Math.max(0, Math.min(1, ((q.x - a.x) * vx + (q.y - a.y) * vy) / (vx * vx + vy * vy))); return Math.hypot(q.x - a.x - u * vx, q.y - a.y - u * vy); };
     const pool = S.filter(n => n !== hero[0] && dist(n, hero[0]) > 45 && segD(n, hero[0], hero[1]) > 26).sort((a, b) => a.x - b.x);
-    const picked = [];
+    const picked = appNodes;
     APP.forEach((_, k) => {
       const target = { x: ZX[0][0] + 10 + k * ((ZX[0][1] + 30 - ZX[0][0]) / APP.length), y: k % 2 ? 300 : 150 };
       const n = pool.filter(q => !picked.includes(q) && picked.every(o => dist(o, q) > 62)).sort((a, b) => dist(a, target) - dist(b, target))[0];
@@ -137,7 +138,7 @@ html,body{margin:0;background:#fff}
     [['Edge server', '<rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/>'],
      ['Cloud', '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'],
      ['AI chip', '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 14.5l1.5-5 1.5 5M10 13h2M14.5 9.5v5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'],
-     ['Privacy', '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>']],
+     ['Optimization', '<path d="M3 3v18h18"/><path d="M6 6c2 8 4 10.5 7 10.5S18 13 20 6"/><circle cx="13" cy="16.5" r="1.6" fill="#0f9d8a"/>']],
     [['AI agent', '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><path d="M9 13v1.5M15 13v1.5M2 13v3M22 13v3"/>'],
      ['Resource allocation', '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/>'],
      ['Network slicing', '<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>'],
@@ -164,6 +165,54 @@ html,body{margin:0;background:#fff}
   routes.forEach((_, i) => h += `<circle class="pk" data-i="${i}" r="2.8" fill="${ACC}"/>`);
   h += `<circle class="hp" r="9" fill="${ACC}" fill-opacity=".18"/><circle class="hp2" r="5" fill="${ACC}"/>`;
   hero.forEach((p, i) => h += `<circle cx="${p.x}" cy="${p.y}" r="21" fill="#fff" stroke="${HC[i]}" stroke-width="2"/><circle cx="${p.x}" cy="${p.y}" r="21" fill="${HC[i]}" fill-opacity=".08"/><g transform="translate(${p.x - 15},${p.y - 15}) scale(1.25)" fill="none" stroke="${HC[i]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</g><text x="${p.x}" y="${p.y - 30}" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="${HC[i]}" style="paint-order:stroke;stroke:#fff;stroke-width:5px">${HL[i]}</text>`);
+
+  // --- REVISION: wireless links from Sense to its end devices ---
+  {
+    const s0 = hero[0]; let w = '';
+    appNodes.forEach((n, k) => {
+      const dx = n.x - s0.x, dy = n.y - s0.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      // faint radio link
+      if (APP[k][0] !== 'Camera') w += `<line class="rl" x1="${s0.x + ux * 26}" y1="${s0.y + uy * 26}" x2="${n.x - ux * 20}" y2="${n.y - uy * 20}" stroke="#e0703a" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 5"/>`;
+      if (APP[k][0] === 'Camera') {
+        w += `<line x1="${s0.x + ux * 26}" y1="${s0.y + uy * 26}" x2="${n.x - ux * 20}" y2="${n.y - uy * 20}" stroke="#e0703a" stroke-opacity=".45" stroke-width="1.2"/>`;
+        for (let m = 0; m < 3; m++) w += `<g class="img" data-m="${m}" data-x1="${n.x - ux * 22}" data-y1="${n.y - uy * 22}" data-x2="${s0.x + ux * 30}" data-y2="${s0.y + uy * 30}"><rect x="-8" y="-6" width="16" height="12" rx="1.5" fill="#fff" stroke="#e0703a" stroke-width="1.3"/><path d="M-6.5 4.5l4-4.5 3 3 2-2 4 3.5" fill="none" stroke="#e0703a" stroke-width="1.1" stroke-linejoin="round"/><circle cx="3.5" cy="-2.5" r="1.3" fill="#e0703a"/></g>`;
+        return;
+      }
+      // wifi arcs at the device, opening toward Sense
+      const ang = Math.atan2(-uy, -ux) * 180 / Math.PI;
+      for (let a = 0; a < 2; a++) { const r = 22 + a * 5; const sp = 32 * Math.PI / 180;
+        w += `<path class="wa" data-k="${k}" data-a="${a}" transform="translate(${n.x},${n.y}) rotate(${ang})" d="M${(r * Math.cos(-sp)).toFixed(1)},${(r * Math.sin(-sp)).toFixed(1)} A${r},${r} 0 0 1 ${(r * Math.cos(sp)).toFixed(1)},${(r * Math.sin(sp)).toFixed(1)}" fill="none" stroke="#e0703a" stroke-width="1.5" stroke-linecap="round"/>`; }
+    });
+    // ripple rings from the Sense hub
+    for (let k = 0; k < 2; k++) w += `<circle class="sr" data-k="${k}" cx="${s0.x}" cy="${s0.y}" r="24" fill="none" stroke="#e0703a" stroke-width="1.3"/>`;
+    h = h.replace('<g class="app">', w + '<g class="app">');
+  }
+  // --- REVISION: binary streams along Sense -> Understand -> Decide -> Act ---
+  // each link carries a different kind of data: raw bits -> insights -> commands
+  const FLOW = [
+    { unit: '0110 1001 1101 0010 ', cap: 'raw data', mono: true },
+    { unit: 'person · walking · 1.2 m/s · fall risk 0.9 · ', cap: 'insights', mono: false },
+    { unit: '\u25b6   ', cap: 'commands', mono: false }
+  ];
+  for (let i = 0; i < 3; i++) {
+    const a = hero[i], b = hero[i + 1], L = dist(a, b);
+    const ux = (b.x - a.x) / L, uy = (b.y - a.y) / L, sg = (ux > 0 ? -1 : 1), nx = -uy * sg, ny = ux * sg, o = 6;
+    const x1 = a.x + ux * 26 + nx * o, y1 = a.y + uy * 26 + ny * o, x2 = b.x - ux * 26 + nx * o, y2 = b.y - uy * 26 + ny * o;
+    const f = FLOW[i];
+    h += `<path id="bp${i}" d="M${x1},${y1} L${x2},${y2}" fill="none"/>`;
+    const font = f.mono ? `font-family="'JetBrains Mono',Consolas,monospace" font-size="10.5" letter-spacing="1"` : `font-family="Inter, sans-serif" font-size="11" letter-spacing=".2"`;
+    if (i === 0) {
+    h += `<text class="flow" data-i="${i}" ${font} font-weight="600" fill="${HC[i]}"><textPath href="#bp${i}" startOffset="0">${f.unit.repeat(12)}</textPath></text>`;
+    h += `<text class="unit" data-i="${i}" ${font} font-weight="600" x="-9999" y="-9999" xml:space="preserve">${f.unit}</text>`;
+    } else {
+      const labs = i === 1 ? ["person detected", "fall risk 0.9", "weak link"] : ["steer beam", "add slice", "send alert"];
+      labs.forEach((lb, j) => { const wd = lb.length * 6.1 + 16; h += `<g class="tok" data-i="${i}" data-j="${j}" data-n="${labs.length}" data-x1="${a.x + ux * (i === 1 ? 75 : 34)}" data-y1="${a.y + uy * (i === 1 ? 75 : 34)}" data-x2="${b.x - ux * 34}" data-y2="${b.y - uy * 34}" opacity="0"><rect x="${-wd / 2}" y="-9" width="${wd}" height="18" rx="9" fill="#fff" stroke="${HC[i]}" stroke-width="1.3"/><text text-anchor="middle" y="3.8" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="${HC[i]}">${lb}</text></g>`; });
+    }
+    // caption pill below the link, at its midpoint
+    const cs = i === 2 ? -1.1 : i === 1 ? 1.8 : 1, mx = (a.x + b.x) / 2 - nx * 20 * cs, my = (a.y + b.y) / 2 - ny * 20 * cs, ang = Math.atan2(uy, ux) * 180 / Math.PI;
+    h += `<g transform="translate(${mx},${my}) rotate(${ang})"><text text-anchor="middle" dominant-baseline="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="${HC[i]}" style="paint-order:stroke;stroke:#fff;stroke-width:5px;letter-spacing:.06em;text-transform:uppercase">${f.cap}</text></g>`;
+  }
+  h += `<text x="${hero[1].x}" y="${hero[1].y - 48}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#0f9d8a" style="paint-order:stroke;stroke:#fff;stroke-width:5px">AI + optimization</text>`;
   svg.innerHTML = h;
 
   const pk = [...svg.querySelectorAll('.pk')], wv = [...svg.querySelectorAll('.wv')], nd = [...svg.querySelectorAll('.nd')];
@@ -191,15 +240,34 @@ html,body{margin:0;background:#fff}
     const zi = tt < 5.5 ? (z === 0 ? 0 : z === 1 ? 1 : 2) : -1;
     if (zi !== lastZ) { lastZ = zi; zones.forEach((e, i) => { e.classList.toggle('dim', zi >= 0 && i !== zi); e.classList.toggle('on', i === zi); }); }
   };
-  window.heroAt = render; window.heroT = T;
+
+  const bits = [...svg.querySelectorAll('.flow textPath')], units = [...svg.querySelectorAll('.unit')].map(e => e.getComputedTextLength()), wa = [...svg.querySelectorAll('.wa')], sr = [...svg.querySelectorAll('.sr')];
+  const bitW = 10.5 * .6 + 1.5;
+  const imgs = [...svg.querySelectorAll('.img')];
+  const toks = [...svg.querySelectorAll('.tok')];
+  const render2 = t => {
+    toks.forEach(g => { const d = g.dataset, i = +d.i, j = +d.j, n = +d.n; let u, show;
+      if (i === 1) { const per = 8; u = ((t / per + j / n) % 1); show = 1; }
+      else { const per = 8 / 3; const c = Math.floor(t / per); u = (t / per) % 1; show = (c % n) === j ? 1 : 0; }
+      const x = +d.x1 + (+d.x2 - +d.x1) * u, y = +d.y1 + (+d.y2 - +d.y1) * u;
+      g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      g.setAttribute('opacity', (show * Math.min(1, Math.sin(u * Math.PI) * 3)).toFixed(2)); });
+    { const tt = t % T; const o = tt < 5.5 ? 0 : 1; hp.setAttribute('opacity', o); hp2.setAttribute('opacity', o); }
+    imgs.forEach(g => { const d = g.dataset, u = ((t / 2.4 + +d.m / 3) % 1); const x = +d.x1 + (+d.x2 - +d.x1) * u, y = +d.y1 + (+d.y2 - +d.y1) * u; g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`); g.setAttribute('opacity', Math.min(1, Math.sin(u * Math.PI) * 1.6).toFixed(2)); });
+    bits.forEach((tp, i) => { const per = units[i]; tp.setAttribute('startOffset', (-per * 4 + ((t * 36) % per)).toFixed(1)); });
+    wa.forEach(p => { const k = +p.dataset.k, a = +p.dataset.a; const ph = ((t * 1.4 - a * .25 + k * .17) % 1 + 1) % 1; p.setAttribute('stroke-opacity', (.15 + .75 * Math.max(0, Math.sin(ph * Math.PI))).toFixed(2)); });
+    sr.forEach(c => { const u = ((t / 2.2 + +c.dataset.k / 2) % 1); c.setAttribute('r', 24 + u * 46); c.setAttribute('stroke-opacity', ((1 - u) * .45).toFixed(2)); });
+  };
+  const render1 = render;
+  window.heroAt = t => { render1(t); render2(t); }; window.heroT = T;
 
   if (window.self !== window.top) {
     const send = () => parent.postMessage({ type: 'icc-figure-height', height: root.offsetHeight }, '*');
     const ro = new ResizeObserver(send); ro.observe(document.body);
   }
   const still = new URLSearchParams(location.search).has('static') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) render(1.2);
-  else { const t0 = performance.now(); const tick = now => { render((now - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  if (still) window.heroAt(1.2);
+  else { const t0 = performance.now(); const tick = now => { window.heroAt((now - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
 }
 </script>
 </body>
