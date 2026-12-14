@@ -14,7 +14,6 @@
    TYPE Inter Tight extra-light display, Inter text
    LAYOUT laptop: title top left, network full width, three columns, foundations rule; phone: title, network, stacked columns */
 html,body{margin:0;background:#fff}
-html.framed{overflow:hidden}
 #hero{--bg:#fff;--ink:#14213d;--mut:#5f6b7a;--rule:#e3e7ee;--acc:#1d5fd1;
   position:relative;overflow:hidden;color:var(--ink);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;
   background:#fff;
@@ -24,22 +23,22 @@ html.framed{overflow:hidden}
 #hero h1{font:200 clamp(26px,3.5vw,48px)/1.04 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;margin:12px 0 0;max-width:24ch}
 #hero h1 b{font-weight:600}
 #hero h1 .s{color:#e0703a}#hero h1 .u{color:#0f9d8a}#hero h1 .d{color:#2563eb}#hero h1 .a{color:#7c5cd6}
-#hero .net{position:relative;width:100%;aspect-ratio:1400/430;margin-top:clamp(-120px,-6vw,-20px)}
+#hero .net{position:relative;width:80%;margin-left:auto;margin-right:auto;aspect-ratio:1400/470;margin-top:clamp(-120px,-6vw,-20px)}
 #hero .net svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#hero .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:8px}
-#hero .z h3{margin:0;font:500 13px/1.3 Inter,sans-serif;color:var(--mut)}
+#hero .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:24px}
+#hero .z h3{margin:0;font:500 14.5px/1.3 Inter,sans-serif;color:#3f4b5b}
 #hero .z h3 b{color:var(--c);font-weight:600}
 #hero .z h2{margin:4px 0 6px;font:500 clamp(20px,1.9vw,26px)/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
-#hero .z p{margin:0;font-size:14px;color:var(--mut)}
+#hero .z p{margin:0;font-size:16px;line-height:1.55;color:#2f3a4a}
 #hero .z p b{color:var(--ink);font-weight:600}
 #hero .z.on h2{color:var(--c)}
 #hero .z h2{transition:color .5s}
 #hero .z{transition:opacity .6s}
-#hero .z.dim{opacity:.55}
-#hero .f{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:clamp(20px,3vw,34px);padding-top:14px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mut)}
+#hero .z.dim{opacity:1}
+#hero .f{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:clamp(20px,3vw,34px);padding-top:14px;border-top:1px solid var(--rule);font-size:15px;color:#3f4b5b}
 #hero .f b{color:var(--ink);font-weight:500}
 @media (max-width:700px){
-  #hero .net{margin:12px auto 20px;max-width:440px;aspect-ratio:360/580}
+  #hero .net{margin-top:8px}
   #hero .z.dim{opacity:1}
   #hero .zones{grid-template-columns:1fr;gap:18px}
   #hero .f{flex-direction:column;gap:4px}
@@ -50,19 +49,55 @@ html.framed{overflow:hidden}
 <section id="hero" aria-label="ICC Lab research framework">
   <p class="k">ICC Lab · Intelligence, Computing &amp; Communication</p>
   <h1>Networks that <b class="s">sense</b>, <b class="u">understand</b>, <b class="d">decide</b> and <b class="a">act</b>.</h1>
-  <div class="net" aria-hidden="true"><svg viewBox="0 0 1400 430" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="net" aria-hidden="true"><svg viewBox="0 0 1400 470" preserveAspectRatio="xMidYMid meet"></svg></div>
   <div class="zones">
     <div class="z" style="--c:#e0703a"><h3><b>Sense</b> · Communication</h3><h2>Perceptive &amp; Secure Wireless</h2><p><b>Integrated sensing and communication</b>, <b>Wi-Fi and vision sensing</b>, <b>physical-layer security</b>, energy-efficient RF front-ends</p></div>
     <div class="z" style="--c:#0f9d8a"><h3><b>Understand</b> · Computing</h3><h2>Edge-to-Cloud Intelligence</h2><p><b>Large AI models at the edge</b>, <b>federated and split learning</b>, serverless offloading, semantic communication</p></div>
-    <div class="z" style="--c:#2563eb"><h3><b>Decide and act</b> · Intelligence</h3><h2>Self-Optimizing Open Networks</h2><p><b>Deep RL for Open RAN slicing</b>, <b>agentic network control</b>, traffic steering, slice and VNF embedding</p></div>
+    <div class="z" style="--c:#2563eb"><h3><b>Decide</b> <span style="color:#5f6b7a">+</span> <b style="color:#7c5cd6">Act</b> · Intelligence</h3><h2>Self-Optimizing Open Networks</h2><p><b>Deep RL for Open RAN slicing</b>, <b>agentic network control</b>, traffic steering, slice and VNF embedding</p></div>
   </div>
   <div class="f"><span><b>Foundations</b></span><span>Learning and decision-making</span><span>Optimization and performance theory</span><span>Digital twins, testbeds and prototypes</span></div>
 </section>
 <script>
 {
-  const root = document.getElementById('hero'), svg = root.querySelector('svg'), zones = [...root.querySelectorAll('.z')];
+  const root = document.getElementById('hero');
+  const svg = root.querySelector('svg');
+  const zones = [...root.querySelectorAll('.z')];
+  const NS = 'http://www.w3.org/2000/svg';
+  const C = ['#9fb0c6', '#8d9fb8', '#7b8faa'], ACC = '#1d5fd1';
   const HC = ['#e0703a', '#0f9d8a', '#2563eb', '#7c5cd6'], HL = ['Sense', 'Understand', 'Decide', 'Act'];
-  const FONT = 'font-family="Inter, sans-serif"', HALO = 'style="paint-order:stroke;stroke:#fff;stroke-width:5px"';
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const ZX = [[70, 470], [520, 900], [950, 1340]];
+  const N = [];
+  for (let z = 0; z < 3; z++) {
+    const n = [46, 22, 12][z];
+    for (let i = 0; i < n; i++) N.push({ x: ZX[z][0] + rnd() * (ZX[z][1] - ZX[z][0]), y: 120 + rnd() * 215, z, r: [2.2, 4, 6.5][z] + rnd() * 1.5 });
+  }
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const byZ = z => N.filter(n => n.z === z);
+  const near = (a, list) => list.slice().sort((p, q) => dist(a, p) - dist(a, q));
+
+  let h = `<defs><filter id="gl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>${HC.map((c, i) => `<marker id="ar${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}<marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d5fd1"/></marker>
+    <linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset=".5" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[2]}"/></linearGradient></defs>`;
+  N.forEach(a => {
+    near(a, byZ(a.z).filter(b => b !== a)).slice(0, 2).forEach(b => h += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#9fb0c6" stroke-opacity=".32"/>`);
+    if (a.z < 2 && a.x > ZX[a.z][1] - 130) { const b = near(a, byZ(a.z + 1))[0]; h += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#9fb0c6" stroke-opacity=".2"/>`; }
+  });
+  // routes: sensing node -> edge node -> controller
+  const S = byZ(0), U = byZ(1), D = byZ(2);
+  const routes = [];
+  for (let i = 0; i < 12; i++) { const s = S[(i * 7) % S.length]; const u = near(s, U)[i % 3]; const d = near(u, D)[i % 2]; routes.push([s, u, d]); }
+  const hero = [S[3], U[4], D[2], D[8]];
+  routes.forEach(r => h += `<polyline points="${r.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="#9fb0c6" stroke-opacity=".1" stroke-width="1"/>`);
+  for (let i = 0; i < 3; i++) { const a = hero[i], b = hero[i + 1], L = dist(a, b), ux = (b.x - a.x) / L, uy = (b.y - a.y) / L; h += `<line x1="${a.x}" y1="${a.y}" x2="${b.x - ux * 25}" y2="${b.y - uy * 25}" stroke="${HC[i]}" stroke-width="2.2" marker-end="url(#ar${i})"/>`; }
+  const back = `M${hero[3].x},${hero[3].y + 22} C${hero[3].x},430 ${hero[0].x - 120},430 ${hero[0].x - 17},${hero[0].y + 17}`;
+  h += `<path class="back" d="${back}" stroke="#1d5fd1" stroke-opacity=".7" stroke-dasharray="3 7" stroke-width="1.7" fill="none"/><path d="${back}" fill="none" stroke="none" marker-end="url(#arb)"/>`;
+  h += `<text x="${(hero[0].x + hero[3].x) / 2}" y="404" text-anchor="middle" fill="#5f6b7a" font-size="17.5" font-family="Inter, sans-serif">every action returns new data</text>`;
+  // radio waves (animated)
+  const waveNodes = S.filter((_, i) => i % 6 === 0).slice(0, 8);
+  waveNodes.forEach((n, i) => { for (let k = 0; k < 2; k++) h += `<circle class="wv" data-i="${i}" data-k="${k}" cx="${n.x}" cy="${n.y}" r="0" fill="none" stroke="#9fb0c6"/>`; });
+  N.forEach((n, i) => h += `<circle class="nd" data-i="${i}" cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${C[n.z]}"/>`);
+  // gear outline for "Act"
   const gear = (() => { let d = ''; const n = 8; for (let k = 0; k < n * 4; k++) { const a = (k / (n * 4)) * Math.PI * 2 - Math.PI / 2; const r = (k % 4 === 0 || k % 4 === 1) ? 10 : 7.6; d += (k ? 'L' : 'M') + (12 + r * Math.cos(a)).toFixed(2) + ',' + (12 + r * Math.sin(a)).toFixed(2); } return d + 'Z'; })();
   const ICON = [
     // Sense: antenna mast with radio waves
@@ -74,6 +109,8 @@ html.framed{overflow:hidden}
     // Act: gear
     `<path d="${gear}"/><circle cx="12" cy="12" r="3"/>`
   ];
+  const appNodes = [];
+  // application and sensor icons on the sensing side: ocean, health, camera, people, transport, city, agriculture, industry
   const APP = [
     ['Ocean', '<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>'],
     ['Health', '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>'],
@@ -84,6 +121,18 @@ html.framed{overflow:hidden}
     ['Agriculture', '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>'],
     ['Industry', '<path d="M2 20V9l6 4V9l6 4V5h4l2 15Z"/><path d="M2 20h20"/>']
   ];
+  {
+    const segD = (q, a, b) => { const vx = b.x - a.x, vy = b.y - a.y, u = Math.max(0, Math.min(1, ((q.x - a.x) * vx + (q.y - a.y) * vy) / (vx * vx + vy * vy))); return Math.hypot(q.x - a.x - u * vx, q.y - a.y - u * vy); };
+    const pool = S.filter(n => n !== hero[0] && dist(n, hero[0]) > 45 && segD(n, hero[0], hero[1]) > 26).sort((a, b) => a.x - b.x);
+    const picked = appNodes;
+    APP.forEach((_, k) => {
+      const target = { x: ZX[0][0] + 10 + k * ((ZX[0][1] + 30 - ZX[0][0]) / APP.length), y: k % 2 ? 300 : 150 };
+      const n = pool.filter(q => !picked.includes(q) && picked.every(o => dist(o, q) > 62)).sort((a, b) => dist(a, target) - dist(b, target))[0];
+      if (n) picked.push(n);
+    });
+    picked.forEach((n, k) => h += `<g class="app"><circle cx="${n.x}" cy="${n.y}" r="16" fill="#fff" stroke="#e7b9a0" stroke-width="1.4"/><g transform="translate(${n.x - 10.8},${n.y - 10.8}) scale(.9)" fill="none" stroke="#c9653a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${APP[k][1]}</g><title>${APP[k][0]}</title></g>`);
+  }
+  // icon sets for Understand (computing), Decide (control) and Act (outcome)
   const SETS = [
     null,
     [['Edge server', '<rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/>'],
@@ -99,114 +148,130 @@ html.framed{overflow:hidden}
      ['Service delivered', '<circle cx="12" cy="12" r="10"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],
      ['Low latency', '<path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>']]
   ];
-
-  // positions are placed by hand so labels, icons and data never collide
-  const WIDE = {
-    box: [1400, 430], hub: [[380, 250], [690, 265], [1000, 165], [1270, 215]],
-    label: HL.map(() => [0, -33, 'middle']), sub: [0, 43, 'middle'],
-    sat: [[[80, 170], [125, 290], [215, 150], [225, 335], [370, 130], [320, 365], [500, 160], [515, 318]],
-          [[790, 335], [600, 332], [765, 135], [610, 155]],
-          [[905, 285], [985, 305], [1075, 280], [885, 115]],
-          [[1355, 290], [1150, 105], [1350, 130], [1290, 330]]],
-    cap: [[535, 281], [858, 246], [1128, 220]], capAnchor: 'middle',
-    back: 'M1268,240 C1240,430 410,430 382,275', note: [825, 412], bits: true,
-    field: [[60, 560, 24], [570, 860, 10], [870, 1370, 10]], y: [112, 365]
-  };
-  const TALL = {
-    box: [360, 580], hub: [[180, 95], [180, 225], [180, 355], [180, 485]],
-    label: [[0, -33, 'middle'], [30, -2, 'start'], [30, 5, 'start'], [0, 42, 'middle']], sub: [30, 15, 'start'],
-    sat: [[[34, 78], [92, 108], [92, 38], [34, 138], [92, 160], [262, 34], [322, 62], null],
-          [[34, 210], [92, 222], [34, 264], [92, 278]],
-          [[34, 334], [92, 342], [34, 388], [92, 398]],
-          [[34, 462], [92, 472], [34, 516], [92, 528]]],
-    cap: [[244, 162], [244, 292], [232, 416]], capAnchor: 'start',
-    back: 'M204,485 C395,485 395,95 204,95', note: [180, 565], bits: false, field: [], y: [0, 0]
-  };
-  const DATA = [['0110 1001', '1101 0010', '0010 1101'], ['person detected', 'fall risk 0.9', 'weak link'], ['steer beam', 'add slice', 'send alert']];
-  const T = 8;
-  let draw = () => {};
-
-  function build(G) {
-    const P = G.hub.map(([x, y]) => ({ x, y })), d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-    const segD = (q, a, b) => { const vx = b.x - a.x, vy = b.y - a.y, u = Math.max(0, Math.min(1, ((q.x - a.x) * vx + (q.y - a.y) * vy) / (vx * vx + vy * vy))); return Math.hypot(q.x - a.x - u * vx, q.y - a.y - u * vy); };
-    const icons = [];
-    [APP, SETS[1], SETS[2], SETS[3]].forEach((set, k) => set.forEach(([name, path], j) => { const p = G.sat[k][j]; if (p) icons.push({ x: p[0], y: p[1], k, name, path }); }));
-    let h = '';
-    const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path'); tmp.setAttribute('d', G.back);
-    const loop = Array.from({ length: 60 }, (_, i) => tmp.getPointAtLength(tmp.getTotalLength() * i / 59));
-
-    // quiet background network
-    let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const dots = [];
-    G.field.forEach(([x0, x1, n]) => { for (let c = 0, t = 0; c < n && t < 900; t++) {
-      const q = { x: x0 + rnd() * (x1 - x0), y: G.y[0] + rnd() * (G.y[1] - G.y[0]), r: 1.8 + rnd() * 1.4 };
-      if (icons.some(o => d(o, q) < 34) || P.some(o => d(o, q) < 62) || dots.some(o => d(o, q) < 30) || loop.some(o => d(o, q) < 22) || [0, 1, 2].some(i => segD(q, P[i], P[i + 1]) < 46)) continue;
-      dots.push(q); c++; } });
-    const side = (a, b, c) => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
-    const cross = (a, b) => [0, 1, 2].some(i => side(a, b, P[i]) !== side(a, b, P[i + 1]) && side(P[i], P[i + 1], a) !== side(P[i], P[i + 1], b)) || P.some(p => segD(p, a, b) < 50);
-    dots.forEach(a => [...dots, ...icons].filter(b => b !== a && d(a, b) < 130 && !cross(a, b)).sort((p, q) => d(a, p) - d(a, q)).slice(0, 3)
-      .forEach(b => h += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#9fb0c6" stroke-opacity=".32"/>`));
-    dots.forEach(q => h += `<circle cx="${q.x}" cy="${q.y}" r="${q.r}" fill="#a9b7ca"/>`);
-
-    // feedback loop
-    h += `<path class="back" d="${G.back}" fill="none" stroke="#7c5cd6" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="3 7"/>`;
-    h += `<text x="${G.note[0]}" y="${G.note[1]}" text-anchor="middle" fill="#5f6b7a" font-size="14" ${FONT}>every action returns new data</text>`;
-
-    // hub to icon links: dashed = wireless, solid = wired
-    icons.forEach(n => { const p = P[n.k], L = d(n, p), ux = (n.x - p.x) / L, uy = (n.y - p.y) / L, wireless = n.k === 0 && n.name !== 'Camera';
-      h += `<line x1="${p.x + ux * 24}" y1="${p.y + uy * 24}" x2="${n.x - ux * 17}" y2="${n.y - uy * 17}" stroke="${HC[n.k]}" stroke-opacity="${wireless ? .42 : .3}" stroke-width="1.2" ${wireless ? 'stroke-dasharray="2 5"' : ''}/>`; });
-    for (let i = 0; i < 3; i++) h += `<line x1="${P[i].x}" y1="${P[i].y}" x2="${P[i + 1].x}" y2="${P[i + 1].y}" stroke="${HC[i]}" stroke-width="2.4"/>`;
-
-    // camera images
-    const cam = icons.find(n => n.name === 'Camera');
-    for (let m = 0; m < (G.bits ? 2 : 1); m++) h += `<g class="img" opacity="0"><rect x="-9" y="-7" width="18" height="14" rx="2" fill="#fff" stroke="#e0703a" stroke-width="1.4"/><path d="M-7 5l4-5 3.5 3.5 2-2 4.5 3.5" fill="none" stroke="#e0703a" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4" cy="-3" r="1.4" fill="#e0703a"/></g>`;
-
-    icons.forEach(n => h += `<g><circle cx="${n.x}" cy="${n.y}" r="16" fill="#fff" stroke="${HC[n.k]}" stroke-opacity=".5" stroke-width="1.4"/><g transform="translate(${n.x - 10.8},${n.y - 10.8}) scale(.9)" fill="none" stroke="${HC[n.k]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${n.path}</g><title>${n.name}</title></g>`);
-
-    // raw bits run along the first link; insights and commands travel as labels
-    if (G.bits) { const a = P[0], b = P[1], L = d(a, b), ux = (b.x - a.x) / L, uy = (b.y - a.y) / L, o = 8;
-      h += `<path id="bits" d="M${a.x + ux * 30 + uy * o},${a.y + uy * 30 - ux * o} L${b.x - ux * 30 + uy * o},${b.y - uy * 30 - ux * o}" fill="none"/><text font-family="'JetBrains Mono',Consolas,monospace" font-size="12" letter-spacing="1" font-weight="600" fill="${HC[0]}" ${HALO}><textPath class="bits" href="#bits">${'0110 1001 1101 0010 '.repeat(8)}</textPath></text><text class="unit" x="-9999" y="-9999" xml:space="preserve" font-family="'JetBrains Mono',Consolas,monospace" font-size="12" letter-spacing="1" font-weight="600">${'0110 1001 1101 0010 '.repeat(2)}</text>`; }
-    DATA.forEach((labs, i) => { if (i === 0 && G.bits) return; labs.forEach((t, j) => { const w = t.length * 6.5 + 18;
-      h += `<g class="tok" data-i="${i}" data-j="${j}" data-w="${w}" opacity="0"><rect x="${-w / 2}" y="-11" width="${w}" height="22" rx="11" fill="#fff" stroke="${HC[i]}" stroke-width="1.4"/><text text-anchor="middle" y="4.2" ${FONT} font-size="12" font-weight="600" fill="${HC[i]}">${t}</text></g>`; }); });
-    ['raw data', 'insights', 'commands'].forEach((t, i) => h += `<text x="${G.cap[i][0]}" y="${G.cap[i][1]}" text-anchor="${G.capAnchor}" dominant-baseline="middle" ${FONT} font-size="13" fill="${HC[i]}" ${HALO}>${t}</text>`);
-
-    h += `<circle class="ret" r="5" fill="#7c5cd6" opacity="0"/>`;
-    P.forEach((p, i) => { const [lx, ly, an] = G.label[i];
-      h += `<circle cx="${p.x}" cy="${p.y}" r="23" fill="#fff" stroke="${HC[i]}" stroke-width="2.2"/><circle cx="${p.x}" cy="${p.y}" r="23" fill="${HC[i]}" fill-opacity=".09"/><g transform="translate(${p.x - 15.6},${p.y - 15.6}) scale(1.3)" fill="none" stroke="${HC[i]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</g><text x="${p.x + lx}" y="${p.y + ly}" text-anchor="${an}" ${FONT} font-size="17" font-weight="600" fill="${HC[i]}" ${HALO}>${HL[i]}</text>`; });
-    h += `<text x="${P[1].x + G.sub[0]}" y="${P[1].y + G.sub[1]}" text-anchor="${G.sub[2]}" ${FONT} font-size="13" fill="${HC[1]}" ${HALO}>AI + optimization</text>`;
-
-    svg.setAttribute('viewBox', `0 0 ${G.box[0]} ${G.box[1]}`); svg.innerHTML = h;
-    const bk = svg.querySelector('.back'), ret = svg.querySelector('.ret'), BL = bk.getTotalLength(), bits = svg.querySelector('.bits');
-    const unit = bits ? svg.querySelector('.unit').getComputedTextLength() : 0, imgs = [...svg.querySelectorAll('.img')], toks = [...svg.querySelectorAll('.tok')];
-    const CL = d(cam, P[0]), fade = u => Math.max(0, Math.min(1, Math.sin(u * Math.PI) * 3)).toFixed(2);
-    let last = -2;
-    draw = t => {
-      imgs.forEach((g, m) => { const u = (t / 3 + m / imgs.length) % 1, s = (28 + u * (CL - 28 - 48)) / CL; g.setAttribute('transform', `translate(${cam.x + (P[0].x - cam.x) * s},${cam.y + (P[0].y - cam.y) * s})`); g.setAttribute('opacity', fade(u)); });
-      if (bits) bits.setAttribute('startOffset', (-unit + (t * 30) % (unit / 2)).toFixed(1));
-      toks.forEach(g => { const i = +g.dataset.i, per = 3.2, q = t / per + i * .35, u = q % 1, a = P[i], b = P[i + 1], L = d(a, b);
-        // keep the label clear of both hubs
-        const half = Math.abs(b.x - a.x) > Math.abs(b.y - a.y) ? +g.dataset.w / 2 : 11, pad = Math.min(L / 2, 28 + half), s = (pad + u * (L - 2 * pad)) / L;
-        g.setAttribute('transform', `translate(${a.x + (b.x - a.x) * s},${a.y + (b.y - a.y) * s})`); g.setAttribute('opacity', Math.floor(q) % 3 === +g.dataset.j ? fade(u) : 0); });
-      const tt = t % T, r = (tt - 5.5) / 2.5; bk.setAttribute('stroke-dashoffset', -t * 14);
-      if (r >= 0) { const p = bk.getPointAtLength(r * BL); ret.setAttribute('cx', p.x); ret.setAttribute('cy', p.y); } ret.setAttribute('opacity', r >= 0 ? 1 : 0);
-      const z = r >= 0 ? -1 : Math.min(2, Math.floor(tt / 5.5 * 3));
-      if (z !== last) { last = z; zones.forEach((e, i) => { e.classList.toggle('dim', z >= 0 && i !== z); e.classList.toggle('on', i === z); }); }
-    };
+  {
+    const used = new Set(hero);
+    const segs = [[hero[0], hero[1]], [hero[1], hero[2]], [hero[2], hero[3]]];
+    const segD2 = (q, a, b) => { const vx = b.x - a.x, vy = b.y - a.y, u = Math.max(0, Math.min(1, ((q.x - a.x) * vx + (q.y - a.y) * vy) / (vx * vx + vy * vy))); return Math.hypot(q.x - a.x - u * vx, q.y - a.y - u * vy); };
+    for (const k of [2, 1, 3]) {
+      const c = hero[k], picked = [];
+      const cand = N.filter(n => !used.has(n) && n.z > 0 && dist(n, c) > 48 && dist(n, c) < 300 &&
+        segs.every(([a, b]) => segD2(n, a, b) > 24) && hero.every((o, j) => j === k || dist(n, c) <= dist(n, o) + 40))
+        .sort((a, b) => dist(a, c) - dist(b, c));
+      for (const n of cand) { if (picked.length === 4) break; if (picked.every(o => dist(o, n) > 52)) picked.push(n); }
+      picked.forEach((n, j) => { used.add(n); const [lab, ic] = SETS[k][j];
+        h += `<g class="app"><circle cx="${n.x}" cy="${n.y}" r="16" fill="#fff" stroke="${HC[k]}" stroke-opacity=".45" stroke-width="1.4"/><g transform="translate(${n.x - 10.8},${n.y - 10.8}) scale(.9)" fill="none" stroke="${HC[k]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ic}</g><title>${lab}</title></g>`; });
+    }
   }
+  routes.forEach((_, i) => h += `<circle class="pk" data-i="${i}" r="2.8" fill="${ACC}"/>`);
+  h += `<circle class="hp" r="9" fill="${ACC}" fill-opacity=".18"/><circle class="hp2" r="5" fill="${ACC}"/>`;
+  hero.forEach((p, i) => h += `<circle cx="${p.x}" cy="${p.y}" r="21" fill="#fff" stroke="${HC[i]}" stroke-width="2"/><circle cx="${p.x}" cy="${p.y}" r="21" fill="${HC[i]}" fill-opacity=".08"/><g transform="translate(${p.x - 15},${p.y - 15}) scale(1.25)" fill="none" stroke="${HC[i]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</g><text x="${p.x}" y="${p.y - 32}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18.5" font-weight="600" fill="${HC[i]}" style="paint-order:stroke;stroke:#fff;stroke-width:5px">${HL[i]}</text>`);
 
-  const phone = matchMedia('(max-width:700px)'), setup = () => build(phone.matches ? TALL : WIDE);
-  setup();
+  // --- REVISION: wireless links from Sense to its end devices ---
+  {
+    const s0 = hero[0]; let w = '';
+    appNodes.forEach((n, k) => {
+      const dx = n.x - s0.x, dy = n.y - s0.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      // faint radio link
+      if (APP[k][0] !== 'Camera') w += `<line class="rl" x1="${s0.x + ux * 26}" y1="${s0.y + uy * 26}" x2="${n.x - ux * 20}" y2="${n.y - uy * 20}" stroke="#e0703a" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 5"/>`;
+      if (APP[k][0] === 'Camera') {
+        w += `<line x1="${s0.x + ux * 26}" y1="${s0.y + uy * 26}" x2="${n.x - ux * 20}" y2="${n.y - uy * 20}" stroke="#e0703a" stroke-opacity=".45" stroke-width="1.2"/>`;
+        for (let m = 0; m < 3; m++) w += `<g class="img" data-m="${m}" data-x1="${n.x - ux * 22}" data-y1="${n.y - uy * 22}" data-x2="${s0.x + ux * 30}" data-y2="${s0.y + uy * 30}"><rect x="-8" y="-6" width="16" height="12" rx="1.5" fill="#fff" stroke="#e0703a" stroke-width="1.3"/><path d="M-6.5 4.5l4-4.5 3 3 2-2 4 3.5" fill="none" stroke="#e0703a" stroke-width="1.1" stroke-linejoin="round"/><circle cx="3.5" cy="-2.5" r="1.3" fill="#e0703a"/></g>`;
+        return;
+      }
+      // wifi arcs at the device, opening toward Sense
+      const ang = Math.atan2(-uy, -ux) * 180 / Math.PI;
+      for (let a = 0; a < 2; a++) { const r = 22 + a * 5; const sp = 32 * Math.PI / 180;
+        w += `<path class="wa" data-k="${k}" data-a="${a}" transform="translate(${n.x},${n.y}) rotate(${ang})" d="M${(r * Math.cos(-sp)).toFixed(1)},${(r * Math.sin(-sp)).toFixed(1)} A${r},${r} 0 0 1 ${(r * Math.cos(sp)).toFixed(1)},${(r * Math.sin(sp)).toFixed(1)}" fill="none" stroke="#e0703a" stroke-width="1.5" stroke-linecap="round"/>`; }
+    });
+    // ripple rings from the Sense hub
+    for (let k = 0; k < 2; k++) w += `<circle class="sr" data-k="${k}" cx="${s0.x}" cy="${s0.y}" r="24" fill="none" stroke="#e0703a" stroke-width="1.3"/>`;
+    h = h.replace('<g class="app">', w + '<g class="app">');
+  }
+  // --- REVISION: binary streams along Sense -> Understand -> Decide -> Act ---
+  // each link carries a different kind of data: raw bits -> insights -> commands
+  const FLOW = [
+    { unit: '0110 1001 1101 0010 ', cap: 'raw data', mono: true },
+    { unit: 'person · walking · 1.2 m/s · fall risk 0.9 · ', cap: 'insights', mono: false },
+    { unit: '\u25b6   ', cap: 'commands', mono: false }
+  ];
+  for (let i = 0; i < 3; i++) {
+    const a = hero[i], b = hero[i + 1], L = dist(a, b);
+    const ux = (b.x - a.x) / L, uy = (b.y - a.y) / L, sg = (ux > 0 ? -1 : 1), nx = -uy * sg, ny = ux * sg, o = 6;
+    const x1 = a.x + ux * 26 + nx * o, y1 = a.y + uy * 26 + ny * o, x2 = b.x - ux * 26 + nx * o, y2 = b.y - uy * 26 + ny * o;
+    const f = FLOW[i];
+    h += `<path id="bp${i}" d="M${x1},${y1} L${x2},${y2}" fill="none"/>`;
+    const font = f.mono ? `font-family="'JetBrains Mono',Consolas,monospace" font-size="13" letter-spacing="1"` : `font-family="Inter, sans-serif" font-size="11" letter-spacing=".2"`;
+    if (i === 0) {
+    h += `<text class="flow" data-i="${i}" ${font} font-weight="600" fill="${HC[i]}"><textPath href="#bp${i}" startOffset="0">${f.unit.repeat(12)}</textPath></text>`;
+    h += `<text class="unit" data-i="${i}" ${font} font-weight="600" x="-9999" y="-9999" xml:space="preserve">${f.unit}</text>`;
+    } else {
+      const labs = i === 1 ? ["link blockage, probability 0.90"] : ["steer beam"];
+      labs.forEach((lb, j) => { const wd = lb.length * 7.6 + 20; h += `<g class="tok" data-i="${i}" data-j="${j}" data-n="${labs.length}" data-x1="${a.x + ux * (i === 1 ? 75 : 34)}" data-y1="${a.y + uy * (i === 1 ? 75 : 34)}" data-x2="${b.x - ux * 34}" data-y2="${b.y - uy * 34}" opacity="0"><rect x="${-wd / 2}" y="-11.5" width="${wd}" height="23" rx="11.5" fill="#fff" stroke="${HC[i]}" stroke-width="1.3"/><text text-anchor="middle" y="4.6" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${HC[i]}">${lb}</text></g>`; });
+    }
+    // caption pill below the link, at its midpoint
+    const cs = i === 2 ? -1.1 : i === 1 ? 1.8 : 1, mx = (a.x + b.x) / 2 - nx * 20 * cs, my = (a.y + b.y) / 2 - ny * 20 * cs, ang = Math.atan2(uy, ux) * 180 / Math.PI;
+    h += `<g transform="translate(${mx},${my}) rotate(${ang})"><text text-anchor="middle" dominant-baseline="middle" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="${HC[i]}" style="paint-order:stroke;stroke:#fff;stroke-width:5px;letter-spacing:.06em;text-transform:uppercase">${f.cap}</text></g>`;
+  }
+  { const d = hero[2], a = hero[3], x0 = Math.min(d.x, a.x) - 46, x1 = Math.max(d.x, a.x) + 46, y0 = Math.min(d.y, a.y) - 52, y1 = Math.max(d.y, a.y) + 40;
+    h = h.replace('<line ', `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="26" fill="#2563eb" fill-opacity=".03" stroke="#6d5fe0" stroke-opacity=".25" stroke-dasharray="5 5"/><line `);
+    const bx0 = hero[1].x - 40, bx1 = hero[3].x + 40, by = 450;
+    h += `<path d="M${bx0},${by - 8} V${by} H${bx1} V${by - 8}" fill="none" stroke="#5f6b7a" stroke-opacity=".6" stroke-width="1.3"/>`;
+    h += `<text x="${(bx0 + bx1) / 2}" y="${by + 17}" text-anchor="middle" font-family="Inter, sans-serif" font-size="17.5" font-weight="600" fill="#3f4b5b">AI + optimization <tspan font-weight="400" fill="#5f6b7a">across understanding, decision and control</tspan></text>`; }
+  svg.innerHTML = h;
+
+  const pk = [...svg.querySelectorAll('.pk')], wv = [...svg.querySelectorAll('.wv')], nd = [...svg.querySelectorAll('.nd')];
+  const hp = svg.querySelector('.hp'), hp2 = svg.querySelector('.hp2'), bk = svg.querySelector('.back');
+  const along = (pts, u) => {
+    const seg = []; let L = 0;
+    for (let i = 1; i < pts.length; i++) { const l = dist(pts[i - 1], pts[i]); seg.push(l); L += l; }
+    let d = u * L;
+    for (let i = 0; i < seg.length; i++) { if (d <= seg[i]) { const f = d / seg[i]; return [pts[i].x + (pts[i + 1].x - pts[i].x) * f, pts[i].y + (pts[i + 1].y - pts[i].y) * f, i]; } d -= seg[i]; }
+    const e = pts[pts.length - 1]; return [e.x, e.y, seg.length - 1];
+  };
+  const BL = bk.getTotalLength();
+  const T = 8; // seconds per hero cycle: 5.5s forward, 2.5s back
+  let lastZ = -2;
+  const render = t => {
+    pk.forEach((c, i) => { const per = 3.2 + (i % 4) * .4; const u = ((t / per + i * .137) % 1); const [x, y] = along(routes[i], u); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('opacity', Math.sin(u * Math.PI) * .6); });
+    wv.forEach(c => { const i = +c.dataset.i, k = +c.dataset.k; const u = ((t / 2.4 + i * .31 + k * .5) % 1); c.setAttribute('r', 6 + u * 34); c.setAttribute('stroke-opacity', (1 - u) * .6); });
+    nd.forEach((c, i) => c.setAttribute('opacity', .85 + .15 * Math.sin(t * 1.7 + i * 1.3)));
+    const tt = t % T; let x, y, z;
+    if (tt < 5.5) { [x, y, z] = along(hero, tt / 5.5); z = Math.min(z, 2); if (z === 2) z = 2; }
+    else { const p = bk.getPointAtLength((tt - 5.5) / 2.5 * BL); x = p.x; y = p.y; z = -1; }
+    hp.setAttribute('cx', x); hp.setAttribute('cy', y); hp2.setAttribute('cx', x); hp2.setAttribute('cy', y);
+    const hc = z < 0 ? HC[3] : HC[z]; hp.setAttribute('fill', hc); hp2.setAttribute('fill', hc);
+    bk.setAttribute('stroke-dashoffset', -t * 14);
+    const zi = tt < 5.5 ? (z === 0 ? 0 : z === 1 ? 1 : 2) : -1;
+    if (zi !== lastZ) { lastZ = zi; zones.forEach((e, i) => { e.classList.toggle('dim', zi >= 0 && i !== zi); e.classList.toggle('on', i === zi); }); }
+  };
+
+  const bits = [...svg.querySelectorAll('.flow textPath')], units = [...svg.querySelectorAll('.unit')].map(e => e.getComputedTextLength()), wa = [...svg.querySelectorAll('.wa')], sr = [...svg.querySelectorAll('.sr')];
+  const bitW = 10.5 * .6 + 1.5;
+  const imgs = [...svg.querySelectorAll('.img')];
+  const toks = [...svg.querySelectorAll('.tok')];
+  const render2 = t => {
+    toks.forEach(g => { const d = g.dataset, i = +d.i, j = +d.j, n = +d.n; let u, show;
+      const tt = t % T, w = i === 1 ? [1.6, 3.9] : [4.0, 5.5]; u = Math.max(0, Math.min(1, (tt - w[0]) / (w[1] - w[0]))); show = tt >= w[0] && tt <= w[1] ? 1 : 0;
+      if (window.heroStill) { u = .5; show = 1; }
+      const x = +d.x1 + (+d.x2 - +d.x1) * u, y = +d.y1 + (+d.y2 - +d.y1) * u;
+      g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      g.setAttribute('opacity', (show * Math.min(1, Math.sin(u * Math.PI) * 3)).toFixed(2)); });
+    { const tt = t % T; const o = tt < 5.5 ? 0 : 1; hp.setAttribute('opacity', o); hp2.setAttribute('opacity', o); }
+    imgs.forEach(g => { const d = g.dataset, u = ((t / 2.4 + +d.m / 3) % 1); const x = +d.x1 + (+d.x2 - +d.x1) * u, y = +d.y1 + (+d.y2 - +d.y1) * u; g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`); g.setAttribute('opacity', Math.min(1, Math.sin(u * Math.PI) * 1.6).toFixed(2)); });
+    bits.forEach((tp, i) => { const per = units[i]; tp.setAttribute('startOffset', (-per * 4 + ((t * 36) % per)).toFixed(1)); });
+    wa.forEach(p => { const k = +p.dataset.k, a = +p.dataset.a; const ph = ((t * 1.4 - a * .25 + k * .17) % 1 + 1) % 1; p.setAttribute('stroke-opacity', (.15 + .75 * Math.max(0, Math.sin(ph * Math.PI))).toFixed(2)); });
+    sr.forEach(c => { const u = ((t / 2.2 + +c.dataset.k / 2) % 1); c.setAttribute('r', 24 + u * 46); c.setAttribute('stroke-opacity', ((1 - u) * .45).toFixed(2)); });
+  };
+  const render1 = render;
+  window.heroAt = t => { render1(t); render2(t); }; window.heroT = T;
+
   if (window.self !== window.top) {
-    document.documentElement.classList.add('framed');
-    const send = () => parent.postMessage({ type: 'icc-figure-height', height: Math.ceil(root.getBoundingClientRect().height) }, '*');
-    new ResizeObserver(send).observe(root);
+    const send = () => parent.postMessage({ type: 'icc-figure-height', height: root.offsetHeight }, '*');
+    const ro = new ResizeObserver(send); ro.observe(document.body);
   }
   const still = new URLSearchParams(location.search).has('static') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let t0 = null;
-  const tick = now => { t0 ??= now; draw(Math.max(0, now - t0) / 1000); requestAnimationFrame(tick); };
-  if (still) draw(1.6); else requestAnimationFrame(tick);
-  phone.addEventListener('change', () => { setup(); if (still) draw(1.6); });
-  window.heroAt = t => draw(t);
+  if (still) { window.heroStill = true; window.heroAt(1.2); }
+  else { const t0 = performance.now(); const tick = now => { window.heroAt((now - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
 }
 </script>
 </body>
