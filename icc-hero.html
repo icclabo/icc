@@ -2,6 +2,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#fff}
+html.framed{overflow:hidden}
 #hero{font:16px/1.55 Inter,system-ui,sans-serif;color:#1a1a1a;padding:44px 56px 30px;max-width:1400px;margin:0 auto;box-sizing:border-box}
 .k{font-size:14px;color:#6b6b6b;margin:0}
 h1{font:300 46px/1.12 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:8px 0 28px;max-width:26ch}
@@ -83,7 +84,7 @@ function draw(t,ph,v){
  S[3].innerHTML=d;
 }
 window.heroAt=t=>{const T0=16,u=(t%T0)/T0,ph=Math.floor(u*4),v=u*4-ph; P.forEach((p,i)=>{p.classList.toggle('off',i!==ph); p.querySelector('h2 i').style.color=i===ph?C[i]:'';}); EM.forEach((e,i)=>e.classList.toggle('on',i===ph)); draw(t,ph,v);};
-if (window.self !== window.top) { const send=()=>parent.postMessage({type:'icc-figure-height',height:document.getElementById('hero').offsetHeight},'*'); new ResizeObserver(send).observe(document.body); }
+if (window.self !== window.top) { document.documentElement.classList.add('framed'); const send=()=>parent.postMessage({type:'icc-figure-height',height:document.getElementById('hero').offsetHeight},'*'); new ResizeObserver(send).observe(document.body); }
 const still=new URLSearchParams(location.search).has('static')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(still){window.heroAt(14.5);P.forEach((p,i)=>{p.classList.remove('off');p.querySelector('h2 i').style.color=C[i];});EM.forEach((e,i)=>e.classList.add('on'));} else {const t0=performance.now();const tick=n=>{heroAt((n-t0)/1000);requestAnimationFrame(tick)};requestAnimationFrame(tick);}
 }
