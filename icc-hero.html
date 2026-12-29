@@ -33,12 +33,13 @@ html,body{margin:0;background:#fff}
 #hero .z p b{color:var(--ink);font-weight:600}
 #hero .z.on h2{color:var(--c)}
 #hero .z h2{transition:color .5s}
-#hero .z{transition:opacity .6s}
+#hero .z{transition:opacity .6s,border-color .5s;border-top:3px solid transparent;padding-top:10px}
+#hero .z.on{border-top-color:var(--c)}
 #hero .z.dim{opacity:1}
 #hero .f{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:clamp(20px,3vw,34px);padding-top:14px;border-top:1px solid var(--rule);font-size:15px;color:#3f4b5b}
 #hero .f b{color:var(--ink);font-weight:500}
 @media (max-width:700px){
-  #hero .net{margin-top:8px}
+  #hero .net{width:100%;max-width:440px;aspect-ratio:400/600;margin-top:12px}
   #hero .z.dim{opacity:1}
   #hero .zones{grid-template-columns:1fr;gap:18px}
   #hero .f{flex-direction:column;gap:4px}
@@ -65,6 +66,9 @@ html,body{margin:0;background:#fff}
   const NS = 'http://www.w3.org/2000/svg';
   const C = ['#9fb0c6', '#8d9fb8', '#7b8faa'], ACC = '#1d5fd1';
   const HC = ['#e0703a', '#0f9d8a', '#2563eb', '#7c5cd6'], HL = ['Sense', 'Understand', 'Decide', 'Act'];
+  let ICON, APP;
+  const buildWide = () => {
+  svg.setAttribute('viewBox', '0 0 1400 470');
   let seed = 7;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const ZX = [[70, 470], [520, 900], [950, 1340]];
@@ -99,7 +103,7 @@ html,body{margin:0;background:#fff}
   N.forEach((n, i) => h += `<circle class="nd" data-i="${i}" cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${C[n.z]}"/>`);
   // gear outline for "Act"
   const gear = (() => { let d = ''; const n = 8; for (let k = 0; k < n * 4; k++) { const a = (k / (n * 4)) * Math.PI * 2 - Math.PI / 2; const r = (k % 4 === 0 || k % 4 === 1) ? 10 : 7.6; d += (k ? 'L' : 'M') + (12 + r * Math.cos(a)).toFixed(2) + ',' + (12 + r * Math.sin(a)).toFixed(2); } return d + 'Z'; })();
-  const ICON = [
+  ICON = [
     // Sense: antenna mast with radio waves
     '<circle cx="12" cy="10" r="1.6"/><path d="M12 11.6l-3.2 9.4M12 11.6l3.2 9.4M9.8 17.5h4.4"/><path d="M8.4 6.6a5 5 0 0 0 0 6.8M15.6 6.6a5 5 0 0 1 0 6.8M5.6 3.8a9 9 0 0 0 0 12.4M18.4 3.8a9 9 0 0 1 0 12.4"/>',
     // Understand: lightbulb
@@ -111,7 +115,7 @@ html,body{margin:0;background:#fff}
   ];
   const appNodes = [];
   // application and sensor icons on the sensing side: ocean, health, camera, people, transport, city, agriculture, industry
-  const APP = [
+  APP = [
     ['Ocean', '<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>'],
     ['Health', '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>'],
     ['Camera', '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'],
@@ -164,7 +168,7 @@ html,body{margin:0;background:#fff}
   }
   routes.forEach((_, i) => h += `<circle class="pk" data-i="${i}" r="2.8" fill="${ACC}"/>`);
   h += `<circle class="hp" r="9" fill="${ACC}" fill-opacity=".18"/><circle class="hp2" r="5" fill="${ACC}"/>`;
-  hero.forEach((p, i) => h += `<circle cx="${p.x}" cy="${p.y}" r="21" fill="#fff" stroke="${HC[i]}" stroke-width="2"/><circle cx="${p.x}" cy="${p.y}" r="21" fill="${HC[i]}" fill-opacity=".08"/><g transform="translate(${p.x - 15},${p.y - 15}) scale(1.25)" fill="none" stroke="${HC[i]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</g><text x="${p.x}" y="${p.y - 32}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18.5" font-weight="600" fill="${HC[i]}" style="paint-order:stroke;stroke:#fff;stroke-width:5px">${HL[i]}</text>`);
+  hero.forEach((p, i) => h += `<circle cx="${p.x}" cy="${p.y}" r="21" fill="#fff" stroke="${HC[i]}" stroke-width="2"/><circle class="hg" cx="${p.x}" cy="${p.y}" r="21" fill="${HC[i]}" fill-opacity=".08"/><g transform="translate(${p.x - 15},${p.y - 15}) scale(1.25)" fill="none" stroke="${HC[i]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</g><text x="${p.x}" y="${p.y - 32}" text-anchor="middle" font-family="Inter, sans-serif" font-size="18.5" font-weight="600" fill="${HC[i]}" style="paint-order:stroke;stroke:#fff;stroke-width:5px">${HL[i]}</text>`);
 
   // --- REVISION: wireless links from Sense to its end devices ---
   {
@@ -206,7 +210,7 @@ html,body{margin:0;background:#fff}
     h += `<text class="unit" data-i="${i}" ${font} font-weight="600" x="-9999" y="-9999" xml:space="preserve">${f.unit}</text>`;
     } else {
       const labs = i === 1 ? ["link blockage, probability 0.90"] : ["steer beam"];
-      labs.forEach((lb, j) => { const wd = lb.length * 7.6 + 20; h += `<g class="tok" data-i="${i}" data-j="${j}" data-n="${labs.length}" data-x1="${a.x + ux * (i === 1 ? 75 : 34)}" data-y1="${a.y + uy * (i === 1 ? 75 : 34)}" data-x2="${b.x - ux * 34}" data-y2="${b.y - uy * 34}" opacity="0"><rect x="${-wd / 2}" y="-11.5" width="${wd}" height="23" rx="11.5" fill="#fff" stroke="${HC[i]}" stroke-width="1.3"/><text text-anchor="middle" y="4.6" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${HC[i]}">${lb}</text></g>`; });
+      labs.forEach((lb, j) => { const wd = lb.length * 7.6 + 20; h += `<g class="tok" data-i="${i}" data-j="${j}" data-n="${labs.length}" data-x1="${a.x + ux * (i === 1 ? 118 : 40) + uy * (i === 1 ? 24 : -20)}" data-y1="${a.y + uy * (i === 1 ? 118 : 40) - ux * (i === 1 ? 24 : -20)}" data-x2="${b.x - ux * (i === 1 ? 100 : 62) + uy * (i === 1 ? 24 : -20)}" data-y2="${b.y - uy * (i === 1 ? 100 : 62) - ux * (i === 1 ? 24 : -20)}" opacity="0"><rect x="${-wd / 2}" y="-11.5" width="${wd}" height="23" rx="11.5" fill="#fff"/><rect x="${-wd / 2}" y="-11.5" width="${wd}" height="23" rx="11.5" fill="${HC[i]}" fill-opacity=".12" stroke="${HC[i]}" stroke-width="1.3"/><text text-anchor="middle" y="4.6" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${HC[i]}">${lb}</text></g>`; });
     }
     // caption pill below the link, at its midpoint
     const cs = i === 2 ? -1.1 : i === 1 ? 1.8 : 1, mx = (a.x + b.x) / 2 - nx * 20 * cs, my = (a.y + b.y) / 2 - ny * 20 * cs, ang = Math.atan2(uy, ux) * 180 / Math.PI;
@@ -228,7 +232,7 @@ html,body{margin:0;background:#fff}
     for (let i = 0; i < seg.length; i++) { if (d <= seg[i]) { const f = d / seg[i]; return [pts[i].x + (pts[i + 1].x - pts[i].x) * f, pts[i].y + (pts[i + 1].y - pts[i].y) * f, i]; } d -= seg[i]; }
     const e = pts[pts.length - 1]; return [e.x, e.y, seg.length - 1];
   };
-  const BL = bk.getTotalLength();
+  const BL = bk.getTotalLength(), hg = [...svg.querySelectorAll('.hg')];
   const T = 8; // seconds per hero cycle: 5.5s forward, 2.5s back
   let lastZ = -2;
   const render = t => {
@@ -239,6 +243,7 @@ html,body{margin:0;background:#fff}
     if (tt < 5.5) { [x, y, z] = along(hero, tt / 5.5); z = Math.min(z, 2); if (z === 2) z = 2; }
     else { const p = bk.getPointAtLength((tt - 5.5) / 2.5 * BL); x = p.x; y = p.y; z = -1; }
     hp.setAttribute('cx', x); hp.setAttribute('cy', y); hp2.setAttribute('cx', x); hp2.setAttribute('cy', y);
+    hg.forEach((c, i) => c.setAttribute('fill-opacity', (.08 + .3 * Math.max(0, 1 - Math.hypot(x - hero[i].x, y - hero[i].y) / 70)).toFixed(2)));
     const hc = z < 0 ? HC[3] : HC[z]; hp.setAttribute('fill', hc); hp2.setAttribute('fill', hc);
     bk.setAttribute('stroke-dashoffset', -t * 14);
     const zi = tt < 5.5 ? (z === 0 ? 0 : z === 1 ? 1 : 2) : -1;
@@ -264,6 +269,75 @@ html,body{margin:0;background:#fff}
   };
   const render1 = render;
   window.heroAt = t => { render1(t); render2(t); }; window.heroT = T;
+  };
+
+  // ---- phone: the same story stacked top to bottom, sized to be read on a small screen
+  const buildTall = () => {
+    svg.setAttribute('viewBox', '0 0 400 600');
+    const X = 110, P = [125, 255, 385, 505].map(y => ({ x: X, y }));
+    const SUB = ['Wi-Fi and camera sensing', 'edge-to-cloud AI', 'deep RL and AI agents', 'steer beams, add slices'];
+    const CAP = ['raw data', 'insights', 'commands'];
+    const DEV = [['Camera', 30], ['People', 80], ['Transport', 130], ['Health', 180]];
+    const FONT = 'font-family="Inter, sans-serif"';
+    let h = `<defs>${HC.map((c, i) => `<marker id="ar${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')}<marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d5fd1"/></marker></defs>`;
+    h += `<rect x="62" y="${P[2].y - 46}" width="236" height="${P[3].y - P[2].y + 86}" rx="22" fill="#2563eb" fill-opacity=".03" stroke="#6d5fe0" stroke-opacity=".25" stroke-dasharray="5 5"/>`;
+    // devices above Sense, linked by radio (camera by cable)
+    DEV.forEach(([name, x]) => {
+      const n = { x, y: 40 }, dx = X - x, dy = P[0].y - 40, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, cam = name === 'Camera';
+      h += `<line x1="${x + ux * 17}" y1="${40 + uy * 17}" x2="${X - ux * 24}" y2="${P[0].y - uy * 24}" stroke="#e0703a" stroke-opacity="${cam ? .45 : .35}" stroke-width="1.2" ${cam ? '' : 'stroke-dasharray="2 5"'}/>`;
+      h += `<circle class="dp" data-x1="${x + ux * 17}" data-y1="${40 + uy * 17}" data-x2="${X - ux * 24}" data-y2="${P[0].y - uy * 24}" r="2.6" fill="#e0703a" opacity="0"/>`;
+      const ic = APP.find(a => a[0] === name)[1];
+      h += `<g><circle cx="${x}" cy="40" r="15" fill="#fff" stroke="#e7b9a0" stroke-width="1.4"/><g transform="translate(${x - 9.6},${40 - 9.6}) scale(.8)" fill="none" stroke="#c9653a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</g><title>${name}</title></g>`;
+    });
+    for (let k = 0; k < 2; k++) h += `<circle class="sr" data-k="${k}" cx="${X}" cy="${P[0].y}" r="22" fill="none" stroke="#e0703a" stroke-width="1.3"/>`;
+    // the step-by-step path and its captions
+    for (let i = 0; i < 3; i++) {
+      const y1 = P[i].y + 24, y2 = P[i + 1].y - 26, m = (P[i].y + P[i + 1].y) / 2;
+      h += `<line x1="${X}" y1="${y1}" x2="${X}" y2="${y2}" stroke="${HC[i]}" stroke-width="2.2" marker-end="url(#ar${i})"/>`;
+      h += `<text x="${X - 16}" y="${m + 4}" text-anchor="end" ${FONT} font-size="12.5" font-weight="600" letter-spacing=".06em" fill="${HC[i]}">${CAP[i].toUpperCase()}</text>`;
+    }
+    for (let k = 0; k < 2; k++) h += `<text class="bit" data-k="${k}" x="${X + 12}" font-family="'JetBrains Mono',Consolas,monospace" font-size="12" font-weight="600" fill="#e0703a" opacity="0">${k ? '1001' : '0110'}</text>`;
+    // feedback loop on the right, back into Sense
+    const back = `M${X + 8},${P[3].y + 21} C240,580 398,530 398,330 C398,140 330,20 ${X + 17},${P[0].y - 14}`;
+    h += `<path class="back" d="${back}" stroke="#1d5fd1" stroke-opacity=".7" stroke-dasharray="3 7" stroke-width="1.7" fill="none"/><path d="${back}" fill="none" stroke="none" marker-end="url(#arb)"/>`;
+    // example labels
+    [['link blockage · p = 0.90', 1], ['steer beam', 2]].forEach(([lb, i]) => {
+      const wd = lb.length * 7.1 + 18, m = (P[i].y + P[i + 1].y) / 2;
+      h += `<g class="tok" data-i="${i}" data-x="${X + 14 + wd / 2}" data-y1="${m - 16}" data-y2="${m + 12}" opacity="0"><rect x="${-wd / 2}" y="-11" width="${wd}" height="22" rx="11" fill="#fff"/><rect x="${-wd / 2}" y="-11" width="${wd}" height="22" rx="11" fill="${HC[i]}" fill-opacity=".12" stroke="${HC[i]}" stroke-width="1.3"/><text text-anchor="middle" y="4.4" ${FONT} font-size="12.5" font-weight="600" fill="${HC[i]}">${lb}</text></g>`;
+    });
+    h += `<circle class="hp" r="9" fill="${ACC}" fill-opacity=".18"/><circle class="hp2" r="5" fill="${ACC}"/>`;
+    P.forEach((p, i) => h += `<circle cx="${p.x}" cy="${p.y}" r="21" fill="#fff" stroke="${HC[i]}" stroke-width="2"/><circle class="hg" cx="${p.x}" cy="${p.y}" r="21" fill="${HC[i]}" fill-opacity=".08"/><g transform="translate(${p.x - 15},${p.y - 15}) scale(1.25)" fill="none" stroke="${HC[i]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</g><text x="${p.x + 34}" y="${p.y + 1}" ${FONT} font-size="18.5" font-weight="600" fill="${HC[i]}">${HL[i]}</text><text x="${p.x + 34}" y="${p.y + 19}" ${FONT} font-size="12.5" fill="#5f6b7a">${SUB[i]}</text>`);
+    h += `<text x="200" y="572" text-anchor="middle" ${FONT} font-size="13" fill="#5f6b7a">every action returns new data</text>`;
+    h += `<text x="200" y="592" text-anchor="middle" ${FONT} font-size="13" font-weight="600" fill="#3f4b5b">AI + optimization <tspan font-weight="400" fill="#5f6b7a">in every step after sensing</tspan></text>`;
+    svg.innerHTML = h;
+
+    const bk = svg.querySelector('.back'), BL = bk.getTotalLength(), hp = svg.querySelector('.hp'), hp2 = svg.querySelector('.hp2');
+    const hg = [...svg.querySelectorAll('.hg')], toks = [...svg.querySelectorAll('.tok')], bitsT = [...svg.querySelectorAll('.bit')];
+    const dps = [...svg.querySelectorAll('.dp')], srs = [...svg.querySelectorAll('.sr')], T = 8;
+    let last = -2;
+    window.heroAt = t => {
+      const tt = t % T; let x = X, y, z;
+      if (tt < 5.5) { const u = tt / 5.5 * 3; z = Math.min(2, Math.floor(u)); y = P[z].y + (P[z + 1].y - P[z].y) * (u - z); }
+      else { const q = bk.getPointAtLength((tt - 5.5) / 2.5 * BL); x = q.x; y = q.y; z = -1; }
+      [hp, hp2].forEach(c => { c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('fill', z < 0 ? HC[3] : HC[z]); c.setAttribute('opacity', tt < 5.5 ? 0 : 1); });
+      hg.forEach((c, i) => c.setAttribute('fill-opacity', (.08 + .3 * Math.max(0, 1 - Math.hypot(x - P[i].x, y - P[i].y) / 70)).toFixed(2)));
+      bk.setAttribute('stroke-dashoffset', -t * 14);
+      toks.forEach(g => { const d = g.dataset, i = +d.i, w = i === 1 ? [1.6, 3.9] : [4.0, 5.5];
+        let u = Math.max(0, Math.min(1, (tt - w[0]) / (w[1] - w[0]))), show = tt >= w[0] && tt <= w[1] ? 1 : 0;
+        if (window.heroStill) { u = .5; show = 1; }
+        g.setAttribute('transform', `translate(${d.x},${(+d.y1 + (+d.y2 - +d.y1) * u).toFixed(1)})`);
+        g.setAttribute('opacity', (show * Math.min(1, Math.sin(u * Math.PI) * 3)).toFixed(2)); });
+      bitsT.forEach(e => { const u = ((t / 2 + +e.dataset.k / 2) % 1); e.setAttribute('y', (P[0].y + 40 + u * (P[1].y - P[0].y - 80)).toFixed(1)); e.setAttribute('opacity', Math.min(1, Math.sin(u * Math.PI) * 2).toFixed(2)); });
+      dps.forEach((c, k) => { const d = c.dataset, u = ((t / 1.8 + k * .27) % 1); c.setAttribute('cx', (+d.x1 + (+d.x2 - +d.x1) * u).toFixed(1)); c.setAttribute('cy', (+d.y1 + (+d.y2 - +d.y1) * u).toFixed(1)); c.setAttribute('opacity', Math.min(1, Math.sin(u * Math.PI) * 2).toFixed(2)); });
+      srs.forEach(c => { const u = ((t / 2.2 + +c.dataset.k / 2) % 1); c.setAttribute('r', 22 + u * 30); c.setAttribute('stroke-opacity', ((1 - u) * .45).toFixed(2)); });
+      const zi = tt < 5.5 ? z : -1;
+      if (zi !== last) { last = zi; zones.forEach((e, i) => { e.classList.toggle('dim', zi >= 0 && i !== zi); e.classList.toggle('on', i === zi); }); }
+    };
+  };
+  const phone = matchMedia('(max-width:700px)'), setup = () => { buildWide(); if (phone.matches) buildTall(); if (window.heroStill) window.heroAt(1.2); };
+  setup();
+  phone.addEventListener('change', setup);
+
 
   if (window.self !== window.top) {
     const send = () => parent.postMessage({ type: 'icc-figure-height', height: root.offsetHeight }, '*');
