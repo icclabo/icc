@@ -8,6 +8,10 @@ toc: false
 #quarto-content main.content{margin-top:0;padding-top:0}
 #quarto-content main.content > header#title-block-header{display:none}
 #quarto-content main.content > .column-screen:first-of-type{margin-top:0}
+/* intro text shares the hero figure's frame: same max width, same left edge */
+.icc-intro{max-width:1400px;margin:0 auto;padding:0 56px;box-sizing:border-box}
+.icc-intro > *{max-width:860px}
+@media (max-width:860px){.icc-intro{padding:0 18px}}
 </style>
 ```
 
@@ -15,6 +19,8 @@ toc: false
 {{< include icc-embed.html >}}
 :::
 
+:::: {.column-screen}
+::: {.icc-intro}
 ::: {.lead .mt-4}
 We are a research group led by [Dr. Dinh Nguyen](https://www.tcd.ie/scss/people/academic-staff/nguyenva/){.text-primary .text-decoration-none .fw-bolder} at the [School of Computer Science and Statistics, Trinity College Dublin, Ireland](https://www.tcd.ie/scss/){.text-primary .text-decoration-none .fw-bolder}.
 
@@ -24,3 +30,5 @@ We build **network distributed systems that sense, understand, decide and act**.
 Our work rests on **learning and decision-making**, **optimization theory** and **digital twins and testbeds**, and it is applied in smart aquaculture and ocean systems, smart cities and transportation, agriculture, industrial IoT and healthcare sensing.
 
 [Our research](research.qmd){.btn .btn-outline-primary .me-2 .mb-2} [Publications](publications.qmd){.btn .btn-outline-primary .me-2 .mb-2} [Join us](opportunities.qmd){.btn .btn-outline-primary .mb-2}
+:::
+::::

@@ -151,6 +151,10 @@ gtag('config', 'G-K5TXS64QLN', { 'anonymize_ip': true});
 #quarto-content main.content{margin-top:0;padding-top:0}
 #quarto-content main.content > header#title-block-header{display:none}
 #quarto-content main.content > .column-screen:first-of-type{margin-top:0}
+/* intro text shares the hero figure's frame: same max width, same left edge */
+.icc-intro{max-width:1400px;margin:0 auto;padding:0 56px;box-sizing:border-box}
+.icc-intro > *{max-width:860px}
+@media (max-width:860px){.icc-intro{padding:0 18px}}
 </style>
 <div class="column-screen">
 <iframe id="icc-research-figure" src="icc-hero.html" title="ICC Lab research framework: networks that sense, understand, decide and act" loading="lazy" style="display:block;width:100%;height:900px;border:0;">
@@ -169,12 +173,16 @@ gtag('config', 'G-K5TXS64QLN', { 'anonymize_ip': true});
 })();
 </script>
 </div>
+<div class="column-screen">
+<div class="icc-intro">
 <div class="lead mt-4">
 <p>We are a research group led by <a href="https://www.tcd.ie/scss/people/academic-staff/nguyenva/" class="text-primary text-decoration-none fw-bolder">Dr.&nbsp;Dinh Nguyen</a> at the <a href="https://www.tcd.ie/scss/" class="text-primary text-decoration-none fw-bolder">School of Computer Science and Statistics, Trinity College Dublin, Ireland</a>.</p>
 <p>We build <strong>network distributed systems that sense, understand, decide and act</strong>. Radio links that also <strong>sense</strong> their surroundings, edge-to-cloud computing that <strong>understands</strong> data close to where it is created, and open networks that <strong>decide</strong> and <strong>act</strong> on their own.</p>
 </div>
 <p>Our work rests on <strong>learning and decision-making</strong>, <strong>optimization theory</strong> and <strong>digital twins and testbeds</strong>, and it is applied in smart aquaculture and ocean systems, smart cities and transportation, agriculture, industrial IoT and healthcare sensing.</p>
 <p><a href="./research.html" class="btn btn-outline-primary me-2 mb-2">Our research</a> <a href="./publications.html" class="btn btn-outline-primary me-2 mb-2">Publications</a> <a href="./opportunities.html" class="btn btn-outline-primary mb-2">Join us</a></p>
+</div>
+</div>
 
 
 
